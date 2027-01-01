@@ -1,0 +1,49 @@
+// Missioni del capo: la fonte principale di soldi. Completandole (e facendo crescere parco e libro) arrivano le stelle.
+Save.ms=Object.assign({a:[],n:0,tot:0,star:1,sw:1,best:0},Save.ms);
+const STAR=[null,{m:4,pk:3},{m:6,sp:12,pk:6},{m:8,sp:24,pen:'L'},{m:10,sp:40,pk:15}],
+ GIFT=['','','quattro uova alla volta','i visitatori pagano il 30% in più','le uova si schiudono nella metà del tempo','sei il direttore del parco più famoso del mondo'];
+const starN=()=>Save.ms.star,starT=n=>'★'.repeat(n)+'☆'.repeat(5-n),eggMax=()=>starN()>=2?4:3,eggK=()=>starN()>=4?.5:1;
+const ISOK=[[0,1],[0,1],[0,1,2],[1,2,3],[2,3,4],[0,1,2,3,4]],eur=v=>v.toLocaleString('it',{useGrouping:'always'})+' €',rnd5=v=>Math.round(v/10)*10;
+const pickO=l=>l[Math.random()*l.length|0];
+const MS={
+ species(i,st){const o=ISL[i].cast.flatMap(c=>c[0]);return[...new Set(o)].filter(k=>{const s=SP[k];return!s.hyb&&s.r<=Math.min(3,st)&&(s.k!=='fly'||Save.own.arp)&&(st>1||!['giant','hunt'].includes(s.k)&&!s.dm)})},
+ make(ty){const st=starN(),i=pickO(ISOK[st]),L=this.species(i,st),hard=.8+.25*st,P=[160,260,430,800];
+  if(ty==='dna'){const k=pickO(L);return{ty,id:k,i,pay:rnd5(P[SP[k].r]*hard*(SP[k].k==='hunt'||SP[k].k==='giant'?1.35:1))}}
+  if(ty==='big'){const k=pickO(L),q=pickO([1.01,1.03,1.05]);return{ty,id:k,i,k:q,pay:rnd5(P[SP[k].r]*1.6*hard)}}
+  if(ty==='cub'){const c=L.filter(k=>['herd','charge','tail','giant','claw'].includes(SP[k].k)&&!AQ.has(k));if(!c.length)return null;const k=pickO(c);return{ty,id:k,i,pay:rnd5(P[SP[k].r]*1.2*hard)}}
+  if(ty==='fam'){const f=pickO([2,3,4,5,8].filter(f=>FAM[f].l.filter(k=>L.includes(k)).length>=2));if(f===undefined)return null;return{ty,f,i,n:2,pay:rnd5(420*hard)}}
+  if(ty==='many')return{ty,i,n:2+(st>2?1:0)+(st>4?1:0),pay:rnd5((260+130*st)*(ISL[i].d?1.2:1))};
+  if(ty==='zitto')return{ty,i,pay:rnd5((300+130*st)*(1+.12*ISL[i].d))};
+  if(ty==='sano')return{ty,i,n:st>2?2:1,pay:rnd5((240+120*st)*(1+.15*ISL[i].d))};
+  if(ty==='loot')return{ty,i,n:[0,150,220,300,380,450][st],pay:rnd5(200+110*st)};
+  if(ty==='notte')return{ty,i,pay:rnd5((280+130*st)*(1+.12*ISL[i].d))};
+  if(ty==='fretta')return{ty,i,n:st>2?5:6,pay:rnd5(300+130*st)};
+  if(ty==='nuova')return Object.keys(Save.dex).length<56?{ty,n:st>1?2:1,pay:rnd5(300+150*st)}:null;
+  if(ty==='parco'){const n=Save.pk.an.length+1+(st>1?1:0);return n<=40?{ty,n,pay:rnd5(220+90*st)}:null}
+  if(ty==='recinto'){const t=pickO(['S','M','L','V','A'].filter(t=>PT[t].c<=300*st&&PK.S0.some(q=>q.t===t&&!Save.pk.pens[q.i])));if(!t)return null;const n=PK.S0.filter(q=>q.t===t&&Save.pk.pens[q.i]).length+1;return{ty,t,n,pay:rnd5(PT[t].c*.6+100)}}
+  if(ty==='fama'){const n=Math.ceil((appeal()+4+st*3)/5)*5;return{ty,n,pay:rnd5(250+120*st)}}
+  return null},
+ TY:['dna','dna','dna','big','big','cub','fam','many','zitto','sano','loot','notte','fretta','nuova','parco','recinto','fama'],
+ fill(){const M=Save.ms;if(!M.a.length&&!M.tot){M.a=[{ty:'many',i:0,n:1,pay:300},{ty:'recinto',t:'S',n:1,pay:150,any:1},{ty:'loot',i:0,n:100,pay:200}]}let g=0;while(M.a.length<3&&g++<300){const ty=pickO(this.TY);if(M.a.some(m=>m.ty===ty&&ty!=='dna'))continue;const m=this.make(ty);if(!m||!(m.pay>0)||m.id&&M.a.some(q=>q.id===m.id))continue;if(['parco','recinto','fama'].includes(ty)&&M.a.filter(q=>['parco','recinto','fama'].includes(q.ty)).length)continue;M.a.push(m)}store()},
+ where(m){return m.i!==undefined?ISL[m.i].n:'Nel parco'},
+ text(m){const s=m.id&&SP[m.id].n;switch(m.ty){case'dna':return'Porta il DNA di: '+s;case'big':return s+' di almeno '+lenT({id:m.id,k:m.k});case'cub':return'Il DNA di un cucciolo di '+s;case'fam':return'Due specie diverse del gruppo "'+FAM[m.f].n+'"';case'many':return m.n>1?'Torna con '+m.n+' DNA':'Torna a casa con un DNA';case'zitto':return'Prendi un DNA senza farti mai vedere';case'sano':return'Torna con '+(m.n>1?m.n+' DNA':'un DNA')+' e tutti i cuori';case'loot':return'Riporta un bottino da '+m.n+' €';case'notte':return'Prendi un DNA di notte';case'fretta':return'DNA e ritorno in meno di '+m.n+' minuti';case'nuova':return m.n>1?m.n+' specie mai prese, in una volta':'Una specie mai presa';case'parco':return m.n>1?'Arriva a '+m.n+' dinosauri nel parco':'Metti il primo dinosauro nel parco';case'recinto':return m.any?'Costruisci il primo recinto':'Costruisci: '+PT[m.t].n.toLowerCase()+(m.n>1?' (il '+m.n+'°)':'');case'fama':return'Porta la fama del parco a '+m.n}return''},
+ // vero se la missione e' riuscita; c = risultato della spedizione, null = controllo nel parco
+ ok(m,c){if(m.ty==='parco')return Save.pk.an.length>=m.n;if(m.ty==='recinto')return m.any?Object.keys(Save.pk.pens).length>0:PK.S0.filter(q=>q.t===m.t&&Save.pk.pens[q.i]).length>=m.n;if(m.ty==='fama')return appeal()>=m.n;if(!c)return false;if(m.ty==='nuova')return new Set(c.dna.filter(q=>c.nw.has(q.id)).map(q=>q.id)).size>=m.n;if(m.i!==c.i)return false;const D=c.dna;switch(m.ty){case'dna':return D.some(q=>q.id===m.id);case'big':return D.some(q=>q.id===m.id&&!q.bb&&(q.k||1)>=m.k-.001);case'cub':return D.some(q=>q.id===m.id&&q.bb);case'fam':return new Set(D.filter(q=>FAM[m.f].l.includes(q.id)).map(q=>q.id)).size>=m.n;case'many':return D.length>=m.n;case'zitto':return D.length>0&&!c.seen;case'sano':return D.length>=m.n&&!c.hit;case'loot':return c.loot>=m.n;case'notte':return D.some(q=>q.n);case'fretta':return D.length>0&&c.t<m.n*60}return false},
+ pay(c){const M=Save.ms,out=[];for(const m of M.a.slice())if(this.ok(m,c)){M.a.splice(M.a.indexOf(m),1);M.n++;M.tot++;Save.eur+=m.pay;out.push(m)}if(out.length){M.sw=1;this.fill();Net.wishes()}return out},
+ // a fine spedizione: controlla prima che il libro segni le specie nuove
+ finish(P,loot,nw){Save.ms.sw=1;return this.pay({i:S.ii,dna:P.dna,loot,nw,seen:S.run.seen,hit:S.run.hit,t:S.time})},
+ need(){const q=STAR[starN()],M=Save.ms,p=Save.pk,r=[];if(!q)return r;r.push(['missioni',Math.min(M.n,q.m),q.m]);if(q.pk)r.push(['dinosauri nel parco',Math.min(p.an.length,q.pk),q.pk]);if(q.sp){const n=Object.keys(Save.dex).length;r.push(['specie nel libro',Math.min(n,q.sp),q.sp])}if(q.pen)r.push(['recinto gigante abitato',p.an.some(a=>PK.S0[a.pen]&&PK.S0[a.pen].t===q.pen)?1:0,1]);return r},
+ star(){const r=this.need();if(!r.length||r.some(q=>q[1]<q[2]))return false;const M=Save.ms;M.star++;M.n=0;const g=[0,0,500,1000,2000,5000][M.star];Save.eur+=g;store();Au.rare();setTimeout(()=>{if(S.park&&!S.visit)pan(starT(M.star),'Il parco ha '+M.star+' stelle! Dal capo: '+GIFT[M.star]+', e '+eur(g)+' di premio.'+(M.star===5?' E sta preparando qualcosa di enorme…':''),[card('Prossimo obiettivo',this.goal(),'','',true)])},700);return true},
+ goal(){const r=this.need();return r.length?r.map(q=>q[0]+' '+q[1]+' su '+q[2]).join(', '):'hai tutte le stelle'},
+ tick(){if(S.visit||guest())return;const d=this.pay(null);if(d.length){store();Au.win();belt();toast('Missione compiuta: '+this.text(d[0])+'. +'+eur(d.reduce((a,m)=>a+m.pay,0)))}else this.star()},
+ // animali che servono: il gioco garantisce che ce ne sia almeno uno sull'isola giusta
+ wish(i){const A=Save.ms.a.slice();if(Net.on&&Net.host)for(const c of Net.cs.values())if(Array.isArray(c.ws))A.push(...c.ws);return A.filter(m=>m.i===i&&['dna','big','cub'].includes(m.ty)).map(m=>({id:m.id,k:m.ty==='big'?Math.min(1.15,m.k+.02+Math.random()*.05):0,cub:m.ty==='cub'}))},
+ hot(b){return S.ii>=0&&!b.done&&Save.ms.a.some(m=>m.i===S.ii&&(m.id===b.id&&(m.ty==='dna'||m.ty==='big'&&!b.bb&&b.k>=m.k-.001||m.ty==='cub'&&b.bb)||m.ty==='fam'&&FAM[m.f].l.includes(b.id)))},
+ list(i){return Save.ms.a.filter(m=>i===undefined||m.i===i||m.ty==='nuova')},
+ status(m){if(S.park||!S.run||S.st==='title')return'';if(m.i!==undefined&&m.i!==S.ii)return'altra isola';if(m.ty==='zitto'&&S.run.seen)return'fallita: ti hanno visto';if(m.ty==='sano'&&S.run.hit)return'fallita: sei stato ferito';if(m.ty==='fretta'){const l=m.n*60-S.time;return l<0?'tempo scaduto':'restano '+mmss(l)}const c={i:S.ii,dna:S.me.dna,loot:S.me.bag.reduce((a,k)=>a+LT[k].v,0),nw:new Set(S.me.dna.filter(q=>!Save.dex[q.id]).map(q=>q.id)),seen:S.run.seen,hit:S.run.hit,t:S.time};return this.ok(m,c)?'fatto: torna a casa!':'in corso'}};
+function boardPan(){MS.fill();const M=Save.ms;M.vis=1;pan('Bacheca del capo',starT(M.star)+'  Prossima stella: '+MS.goal()+'.',M.a.map(m=>{const b=card(MS.text(m),MS.where(m),eur(m.pay),M.sw?'cambia':'',!M.sw,()=>{let s=b.sure;if(!s){b.sure=1;b.querySelector('em').textContent='sicuro?';return}M.a.splice(M.a.indexOf(m),1);M.sw=0;MS.fill();Au.ui();boardPan()});b.classList.add('mcd');if(m.id){const cv=document.createElement('canvas');cv.width=150;cv.height=84;cv.className='mc';b.append(cv);setTimeout(()=>{try{thumb(cv,m.id,true)}catch(e){}},30)}return b}))}
+// elenco in pausa e sulla mappa
+function msList(h){h.replaceChildren(...(S.ii>=0&&!S.park?Save.ms.a:[]).map(m=>{const d=el('div','mi'),st=MS.status(m);d.append(el('b','',MS.text(m)),el('span','',(st==='altra isola'?MS.where(m):st)+', '+eur(m.pay)));if(/^fatto/.test(st))d.classList.add('ok');if(/^fallita|scaduto/.test(st))d.classList.add('no');return d}))}
+SIGN.capo=['MISSIONI','La bacheca del capo','Qui guadagni i soldi veri. Scegli cosa fare e vai sull’isola giusta: la paga arriva quando torni vivo. Le missioni danno le stelle al parco.'];
+Items.sg_capo=sgG('capo');
+Items.bach=()=>{const g=new Geo(),w=hex('#7b5636'),c=hex('#c99a62'),o=hex('#ff6a1a');for(const s of[-1,1])g.box([s*1.5,1,0],[.09,1.3,.09],w);g.box([0,1.55,0],[1.5,.72,.05],c);for(const[y,h]of[[2.3,.07],[.8,.06]])g.box([0,y,0],[1.62,h,.09],w);g.box([0,2.62,0],[1.05,.24,.05],o);textGeo(g,'MISSIONI',1.75,2.62,.06,hex('#fff3da'));const P=['#fff3da','#dff3ea','#ffe2b8','#fff3da','#f6d3d0'];[[-1,1.75],[-.2,1.62],[.62,1.8],[1.12,1.35],[-.75,1.2]].forEach(([x,y],i)=>{const R=M3.z(.09*((i%3)-1));g.box([x,y,.065],[.3,.24,.008],hex(P[i]),0,R);for(let k=0;k<3;k++)g.box([x,y+.1-k*.09,.076],[.2-.04*k,.014,.003],hex('#6b5a48'),0,R);g.ball([x,y+.2,.09],.03,hex('#e8243c'),0,6)});return g};

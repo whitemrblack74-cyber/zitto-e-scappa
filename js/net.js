@@ -30,7 +30,8 @@ const Net={on:false,host:false,id:0,code:'',cs:new Map,G:new Map,names:{},pk:nul
   switch(m.t){
   case'hi':{if(!H||!c)return;let i=2;while(this.names[i]&&i<=MAXP)i++;if(i>MAXP){this.raw(c.e,'{"t":"full"}');return}c.id=i;this.names[i]=String(m.n||'Amico').slice(0,14);this.raw(c.e,JSON.stringify({t:'wel',i,N:this.names,pk:this.pkd(),c:Save.cl.id,am:this.par||{}}));this.par=this.par||{};this.par[this.names[i]]={pk:m.pk,c:m.c};keepPk(this.names[i],m.pk,m.c);this.all({t:'am',n:this.names[i],pk:m.pk,c:m.c},i);this.all({t:'N',N:this.names});toast(this.names[i]+' è entrato nella stanza!');Au.pick();if(pl&&!S.park&&this.last)this.raw(c.e,JSON.stringify({...this.last,...this.live()}));else if(S.park)this.raw(c.e,'{"t":"park"}');mpUI();break}
   case'full':this.fail('piena');break;
-  case'wel':clearTimeout(this.jt);this.on=true;this.id=m.i;this.names=m.N;this.pk=cleanPk(m.pk);keepPk(m.N[1],m.pk,m.c);for(const n in m.am||{})keepPk(n,m.am[n].pk,m.am[n].c);this.st='';mpUI();toast('Sei nella stanza di '+this.names[1]);break;
+  case'wel':clearTimeout(this.jt);this.on=true;this.id=m.i;this.names=m.N;this.pk=cleanPk(m.pk);keepPk(m.N[1],m.pk,m.c);for(const n in m.am||{})keepPk(n,m.am[n].pk,m.am[n].c);this.st='';mpUI();toast('Sei nella stanza di '+this.names[1]);this.wishes();break;
+  case'ws':if(H&&c&&Array.isArray(m.a))c.ws=m.a.slice(0,3).filter(q=>q&&SP[q.id]&&ISL[q.i]&&['dna','big','cub'].includes(q.ty)).map(q=>({ty:q.ty,id:q.id,i:q.i,k:num(q.k)?clamp(q.k,.9,1.1):1}));break;
   case'N':this.names=m.N;mpUI();break;
   case'out':toast((this.names[m.i]||'Un amico')+' è uscito.');this.drop(m.i);mpUI();break;
   case'fw':if(H&&m.m){if(m.to===1)this.got(m.m,null);else this.ev(m.m,m.to)}break;
@@ -61,8 +62,9 @@ const Net={on:false,host:false,id:0,code:'',cs:new Map,G:new Map,names:{},pk:nul
   case'esc':{if(H)break;const q=S.beasts[m.b];if(m.o&&q&&S.park){q.pen.open=true;q.loose=true;S.esc={b:q,k:kind(q),t:0,lim:999,sir:0,rem:true};toast('ALLARME! È scappato: '+nm(q.rec))}else if(S.esc){const q=S.esc.b;q.pen.open=false;q.loose=false;S.esc=null;if(q.net)q.p=[q.net.x,0,q.net.z]}break}
   }},
  follow(f){if(busy){setTimeout(()=>this.on&&this.follow(f),400);return}for(const o of['pan','opt','guide','mp','am'])show(o,0);f()},
+ wishes(){if(this.on&&!this.host)this.ev({t:'ws',a:Save.ms.a.filter(m=>m.id)})},
  // tutti ricevono la loro copia del DNA
- share(b,i){const P=S.me,s=b.s;if(P.dna){P.dna.push({id:b.id,bb:b.bb,sp:b.spec,k:b.k});Save.seen[b.id]=1;store();Au.win();toast((this.names[i]||'Un amico')+' ha preso il DNA: '+s.n+(b.bb?' cucciolo':'')+(b.spec?' ★':'')+'. Ne hai una copia anche tu.')}},
+ share(b,i){const P=S.me,s=b.s;if(P.dna){P.dna.push({id:b.id,bb:b.bb,sp:b.spec,k:b.k,n:S.night?1:0});Save.seen[b.id]=1;store();Au.win();toast((this.names[i]||'Un amico')+' ha preso il DNA: '+s.n+(b.bb?' cucciolo':'')+(b.spec?' ★':'')+'. Ne hai una copia anche tu.')}},
  // esegue qualcosa "nei panni" di un altro giocatore (i dinosauri guardano sempre S.me)
  as(i,f){const g=this.G.get(i);if(!g)return f();const a=S.me,j=S.jeep,k=S.shake,h=S.hurt;S.me=g;S.jeep=g.jp;S.mute=true;try{f()}finally{S.me=a;S.jeep=j;S.shake=k;S.hurt=h;S.mute=false}},
  pkd(){return{pens:Save.pk.pens,an:Save.pk.an,eggs:[],esc:0,cash:0,t:Date.now(),free:0}},
