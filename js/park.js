@@ -12,8 +12,8 @@ const readLink=s=>{try{const[n,p,a,id]=JSON.parse(decodeURIComponent(escape(atob
 const visit=async n=>{if(!Save.am[n]||busy)return;$('mst').textContent='Guardo com’è adesso il parco di '+n+'…';const f=await Cloud.fresh(n);if(busy)return;$('mst').textContent='';show('mp',0);S.vnext={n,pk:cleanPk(f),t:f.t};park()};
 const ago=t=>{const m=(Date.now()-t)/6e4,d=Math.floor(m/1440);return m<3?'aggiornato adesso':m<60?'aggiornato '+Math.round(m)+' minuti fa':d<1?'aggiornato '+Math.round(m/60)+' ore fa':d<2?'aggiornato ieri':'aggiornato '+d+' giorni fa'};
 const ESC=1800;// secondi veri nel parco tra una fuga e l'altra
-const PT={S:{n:'Recinto piccolo',c:200,h:9,H:1.7,gw:2,cap:4,tx:'per animali fino alla taglia di un cane'},M:{n:'Recinto medio',c:500,h:14,H:3.3,gw:3.6,cap:3,tx:'per animali fino alla taglia di un elefante'},L:{n:'Recinto gigante',c:1500,h:23,H:6.6,gw:7,cap:2,tx:'per i colossi: T-Rex, Spinosauro, colli lunghi'},V:{n:'Voliera',c:600,h:13,H:4.5,gw:2,cap:4,tx:'solo per i volanti'},A:{n:'Laguna',c:700,h:16,H:1.6,gw:3,cap:3,tx:'solo per gli animali di fiume e palude'}};
-const FAME=[2,4,8,18,40],ET=[30,60,120,240,480],EC=[40,70,120,220,420];
+const PT={S:{n:'Recinto piccolo',c:350,h:9,H:1.7,gw:2,cap:4,tx:'per animali fino alla taglia di un cane'},M:{n:'Recinto medio',c:1000,h:14,H:3.3,gw:3.6,cap:3,tx:'per animali fino alla taglia di un elefante'},L:{n:'Recinto gigante',c:3500,h:23,H:6.6,gw:7,cap:2,tx:'per i colossi: T-Rex, Spinosauro, colli lunghi'},V:{n:'Voliera',c:1300,h:13,H:4.5,gw:2,cap:4,tx:'solo per i volanti'},A:{n:'Laguna',c:1600,h:16,H:1.6,gw:3,cap:3,tx:'solo per gli animali di fiume e palude'}};
+const FAME=[2,4,8,18,40],ET=[30,60,120,240,480],EC=[80,150,280,550,1100];
 const PK={S0:[],N:{},
  // isola piatta con una baia a sud
  land(x,z,rr,s){const e=1.02-rr+(fbm(x*.012+9,z*.012,s)-.5)*.14,d=Math.hypot(x,z-215),c=sstep(-.15,.12,e)*sstep(96,122,d);let h=mix(-8,1.5,c)+1.7*sstep(.02,.16,e)*sstep(108,140,d)+(fbm(x*.04,z*.04,s+3)-.5)*.5*c;for(const q of PK.S0)if(q.t==='A'){const r=Math.hypot(x-q.x,z-q.z);h=mix(-1.45,h,sstep(6.5,12.5,r))}return h},
@@ -124,7 +124,7 @@ function parkAct(P,dt){const I=P.in,E=S.esc&&!S.esc.rem?S.esc:null,K=S.park;let 
  S.can=c;if(c&&I.use&&c.t<9){if(P.hk!==c.k){P.hk=c.k;P.hold=0}P.hold+=dt;S.holdK=clamp(P.hold/c.t);if(S.holdK>=1){P.hold=0;I.use=false;P.lat=1;K_clear();c.f?c.f():P.done(c)}}else P.hold=0}
 const K_clear=()=>{K.KeyE=0;T.use=false};
 // ---- pannelli
-const freeb=q=>PD().free>0&&(q.t==='S'||q.t==='M'),priceOf=q=>freeb(q)?'gratis':q.c+' €';
+const freeb=q=>PD().free>0&&(q.t==='S'||q.t==='M'),priceOf=q=>freeb(q)?'gratis':eur(q.c);
 function pan(t,s,l,back){if(S.st==='play'){S.st='pause';unlock()}show('pan',1);$('pt').textContent=t;$('ps').textContent=s;$('pl').replaceChildren(...l);$('pbk').hidden=!back;$('pbk').onclick=back;parkPage=null;if(GP.on){const b=[...$('pan').querySelectorAll('button')].find(e=>!e.disabled&&!e.hidden);b&&b.focus()}}
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return s>=60?(s/60|0)+' min '+(s%60)+' s':s+' s'};
 function shopPan(){pan('Bottega','',[]);const e=el('b','eur');$('ps').append('In tasca: ',e);shop();parkPage=null}

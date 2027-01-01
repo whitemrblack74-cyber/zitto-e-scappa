@@ -20,7 +20,7 @@ const MS={
   if(ty==='fretta')return{ty,i,n:st>2?5:6,pay:rnd5(300+130*st)};
   if(ty==='nuova')return Object.keys(Save.dex).length<56?{ty,n:st>1?2:1,pay:rnd5(300+150*st)}:null;
   if(ty==='parco'){const n=Save.pk.an.length+1+(st>1?1:0);return n<=40?{ty,n,pay:rnd5(220+90*st)}:null}
-  if(ty==='recinto'){const t=pickO(['S','M','L','V','A'].filter(t=>PT[t].c<=300*st&&PK.S0.some(q=>q.t===t&&!Save.pk.pens[q.i])));if(!t)return null;const n=PK.S0.filter(q=>q.t===t&&Save.pk.pens[q.i]).length+1;return{ty,t,n,pay:rnd5(PT[t].c*.6+100)}}
+  if(ty==='recinto'){const t=pickO(['S','M','L','V','A'].filter(t=>PT[t].c<=800*st&&PK.S0.some(q=>q.t===t&&!Save.pk.pens[q.i])));if(!t)return null;const n=PK.S0.filter(q=>q.t===t&&Save.pk.pens[q.i]).length+1;return{ty,t,n,pay:rnd5(PT[t].c*.3+120)}}
   if(ty==='fama'){const n=Math.ceil((appeal()+4+st*3)/5)*5;return{ty,n,pay:rnd5(250+120*st)}}
   return null},
  TY:['dna','dna','dna','big','big','cub','fam','many','zitto','sano','loot','notte','fretta','nuova','parco','recinto','fama'],
