@@ -1,7 +1,7 @@
 // Multiplayer. Chi crea la stanza ospita: muove i dinosauri e manda a tutti dove sono. Gli altri muovono solo se stessi.
 // Collegamento diretto tra i giocatori (WebRTC); un servizio pubblico serve solo a farli trovare con il codice.
 const PJ='sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR';
-const VER=15;
+const VER=16;
 // servizi che aiutano due telefoni a trovarsi; PONTE (ponte.js) serve quando le reti non si parlano direttamente
 const ICE=()=>[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},...(typeof PONTE!=='undefined'&&Array.isArray(PONTE)?PONTE:[])];
 const SUIT=['#ff6a1a','#2f8fe0','#3fb45a','#d8434f','#8f5fd0','#e8b21c','#20b5b0','#e066a8'],MAXP=8;
