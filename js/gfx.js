@@ -117,7 +117,7 @@ const PAL=[
  {n:'Tramonto',sun:[.66,.34,-.67],sunC:[2.8,1.35,.62],sky:[.42,.42,.62],gnd:[.26,.17,.14],fog:[.72,.46,.42],haze:[1.3,.66,.28],zen:[.14,.15,.4],cloud:[1,.6,.48],deep:[.03,.08,.2],shal:[.16,.48,.5],fd:.0046},
  {n:'Nebbia',sun:[-.2,.62,-.76],sunC:[1.3,1.4,1.05],sky:[.46,.6,.55],gnd:[.16,.22,.16],fog:[.44,.58,.5],haze:[.62,.74,.56],zen:[.26,.42,.4],cloud:[.66,.76,.7],deep:[.02,.14,.14],shal:[.14,.44,.38],fd:.0135},
  {n:'Giorno',sun:[-.45,.74,-.5],sunC:[1.56,1.36,1.02],sky:[.33,.48,.63],gnd:[.26,.3,.18],fog:[.6,.8,.9],haze:[.95,.95,.82],zen:[.06,.3,.66],cloud:[1,1,1],deep:[.0,.14,.3],shal:[.08,.66,.64],fd:.0032},
- {n:'Notte',night:1,sun:[.5,.6,-.62],sunC:[.5,.68,1.15],sky:[.15,.22,.4],gnd:[.07,.09,.13],fog:[.055,.1,.19],haze:[.16,.24,.42],zen:[.01,.02,.065],cloud:[.13,.17,.28],deep:[.0,.025,.07],shal:[.03,.16,.2],fd:.005}];
+ {n:'Notte',night:1,sun:[.5,.6,-.62],sunC:[.085,.125,.27],sky:[.03,.046,.105],gnd:[.013,.017,.03],fog:[.016,.03,.062],haze:[.035,.055,.11],zen:[.003,.006,.02],cloud:[.024,.034,.062],deep:[.0,.009,.026],shal:[.01,.055,.072],fd:.005}];
 const QV='out vec2 u;void main(){u=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Position=vec4(u*2.-1.,0.,1.);}';
 // luci forti (rgb) e raggi di sole attraverso le foglie (a), a un quarto di risoluzione
 const QB=`in vec2 u;out vec4 o;uniform sampler2D uScn;uniform highp sampler2D uDep;uniform highp sampler2DShadow uSh;uniform mat4 uIV,uSM;uniform float uRay;${GL_COM}
