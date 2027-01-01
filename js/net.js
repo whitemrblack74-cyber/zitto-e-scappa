@@ -1,14 +1,14 @@
 // Multiplayer. Chi crea la stanza ospita: muove i dinosauri e manda a tutti dove sono. Gli altri muovono solo se stessi.
 // Collegamento diretto tra i giocatori (WebRTC); un servizio pubblico serve solo a farli trovare con il codice.
 const PJ='sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR';
-const VER=12;
+const VER=13;
 // servizi che aiutano due telefoni a trovarsi; PONTE (ponte.js) serve quando le reti non si parlano direttamente
 const ICE=()=>[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},...(typeof PONTE!=='undefined'&&Array.isArray(PONTE)?PONTE:[])];
 const SUIT=['#ff6a1a','#2f8fe0','#3fb45a','#d8434f','#8f5fd0','#e8b21c','#20b5b0','#e066a8'],MAXP=8;
 const STS=['idle','walk','sniff','alert','seek','listen','chase','bite','grab','gloat','stun','look','search','flee','eat','warn','charge','swipe','claw','rage'];
 const r2=x=>Math.round(x*100)/100,r3=p=>p.map(r2);
 const num=x=>typeof x==='number'&&isFinite(x),vec=p=>Array.isArray(p)&&p.length===3&&p.every(num);
-const Net={on:false,host:false,id:0,code:'',cs:new Map,G:new Map,names:{},pk:null,spec:null,tk:0,
+const Net={at:1,apk:null,nat:0,get ospite(){return this.on&&!this.solo&&this.at!==this.id},on:false,host:false,id:0,code:'',cs:new Map,G:new Map,names:{},pk:null,spec:null,tk:0,
  get name(){return(Save.nome||'Stagista').slice(0,14)},
  // ---- collegamento
  // libreria ufficiale PeerJS, caricata solo quando serve
@@ -27,10 +27,10 @@ const Net={on:false,host:false,id:0,code:'',cs:new Map,G:new Map,names:{},pk:nul
  again(net){if(this.on||this.dt)return;clearTimeout(this.jt);if(performance.now()>this.tryT)return this.fail(net?'rete':'codice');this.st=net?'La stanza c’è, ma il collegamento non parte. Riprovo…':'La stanza '+this.code+' non risponde ancora. Chi ospita deve tenere il gioco aperto davanti: riprovo da solo, tu aspetta qui.';mpUI();this.dt=setTimeout(()=>{this.dt=0;this.dial()},2500)},
  dial(){if(this.on||!this.peer||this.peer.destroyed)return;if(this.hc){this.cs.delete(this.hc.dst);this.shut(this.hc)}{const code=this.code,c={dst:'zes-'+code,id:0};this.cs.set(c.dst,c);this.hc=c;this.ch(c,this.peer.connect(c.dst,{label:'e',reliable:true,serialization:'raw'}));this.ch(c,this.peer.connect(c.dst,{label:'s',reliable:false,serialization:'raw'}));this.jt=setTimeout(()=>this.again(1),15000)}},
  fail(k){const t={no:'Da questo indirizzo non riesco a collegarmi. Serve il sito del gioco, non il link di Claude.',preso:'Codice già usato, riprova.',codice:'Non trovo la stanza. Controlla il codice, e che chi ospita abbia il gioco aperto.',rete:'La stanza esiste, ma le vostre due reti non riescono a parlarsi: capita con il 4G. Mettetevi sullo stesso Wi-Fi, o uno usi l’hotspot dell’altro.',piena:'La stanza è piena: siete già in 8.'}[k]||k;this.leave(1);this.st=t;mpUI()},
- leave(q){clearTimeout(this.jt);clearTimeout(this.dt);this.dt=0;this.bad=0;this.tkn=null;if(this.on){if(this.host)this.all({t:'bye'});else if(this.hc&&this.hc.br)this.ev({t:'x'})}{const r=Riserva.q;Riserva.q=[];setTimeout(()=>r.forEach(q=>q.end()),this.on?400:0)}const old=[...this.cs.values()];this.cs.clear();{const p=this.peer,f=()=>{for(const c of old)this.shut(c);try{p&&p.destroy()}catch(e){}};this.host&&this.on?setTimeout(f,250):f()}this.peer=null;const was=this.on;for(const g of this.G.values())g.gone();this.G.clear();Object.assign(this,{on:false,host:false,up_:false,names:{},pk:null,spec:null,code:'',hc:null,id:0,st:'',solo:false});if(was&&!q&&S.st!=='title'){store();home()}mpUI()},
+ leave(q){clearTimeout(this.jt);clearTimeout(this.dt);this.dt=0;this.bad=0;this.tkn=null;if(this.on){if(this.host)this.all({t:'bye'});else if(this.hc&&this.hc.br)this.ev({t:'x'})}{const r=Riserva.q;Riserva.q=[];setTimeout(()=>r.forEach(q=>q.end()),this.on?400:0)}const old=[...this.cs.values()];this.cs.clear();{const p=this.peer,f=()=>{for(const c of old)this.shut(c);try{p&&p.destroy()}catch(e){}};this.host&&this.on?setTimeout(f,250):f()}this.peer=null;const was=this.on;for(const g of this.G.values())g.gone();this.G.clear();Object.assign(this,{on:false,host:false,up_:false,names:{},pk:null,spec:null,code:'',hc:null,id:0,st:'',solo:false,at:1,apk:null,nat:0,ask:0});if(was&&!q&&S.st!=='title'){store();home()}mpUI()},
  lost(c){if(this.cs.get(c.dst)!==c)return;if(!this.host&&!this.on)return this.again(1);this.cs.delete(c.dst);this.shut(c);if(this.host){if(c.id){toast((this.names[c.id]||'Un amico')+' è uscito.');this.drop(c.id);this.all({t:'out',i:c.id})}}else if(this.on){const k=this.code;this.leave();toast('Collegamento perso: provo a rientrare nella stanza.');this.join(k);this.tryT=performance.now()+60000}mpUI()},
  shut(c){for(const d of[c.e,c.s])try{d&&d.close()}catch(e){}},
- drop(i){const g=this.G.get(i);if(g)g.gone();this.G.delete(i);delete this.names[i]},
+ drop(i){const g=this.G.get(i);if(g)g.gone();this.G.delete(i);delete this.names[i];if(this.host&&this.at===i){this.at=1;if(S.park)setTimeout(()=>this.on&&!busy&&S.park&&park(),1500)}},
  raw(d,s){if(d&&d.readyState==='open'&&d.bufferedAmount<2e5)d.send(s)},
  // evento sicuro: da ospite a tutti (o a uno), da invitato all'ospite
  ev(m,to){const s=JSON.stringify(m);if(!this.host)return this.hc&&this.raw(this.hc.e,s);for(const c of this.cs.values())if(c.id&&(!to||c.id===to))this.raw(c.e,s)},
@@ -41,6 +41,8 @@ const Net={on:false,host:false,id:0,code:'',cs:new Map,G:new Map,names:{},pk:nul
  got(m,c){const H=this.host,P=S.me,pl=S.st==='play'||S.st==='pause',b=num(m.b)?S.beasts[m.b]:null;
   if(this.solo&&['esc','n','th','lo','ld','co','kn','hu','gr','dp','jb','at','end','dna'].includes(m.t))return;switch(m.t){
   case'hi':{if(!H||!c)return;if(c.id){this.raw(c.e,JSON.stringify({t:'wel',v:VER,i:c.id,N:this.names,pk:this.pkd(),c:Save.cl.id,am:this.par||{}}));this.send(c);break}let i=2;while(this.names[i]&&i<=MAXP)i++;if(i>MAXP){this.raw(c.e,'{"t":"full"}');return}c.id=i;this.names[i]=String(m.n||'Amico').slice(0,14);this.raw(c.e,JSON.stringify({t:'wel',v:VER,i,N:this.names,pk:this.pkd(),c:Save.cl.id,am:this.par||{}}));this.par=this.par||{};this.par[this.names[i]]={pk:m.pk,c:m.c};keepPk(this.names[i],m.pk,m.c);this.all({t:'am',n:this.names[i],pk:m.pk,c:m.c},i);this.all({t:'N',N:this.names});toast(m.v===VER?this.names[i]+' è entrato nella stanza!':this.names[i]+' ha una versione diversa del gioco: ricaricate tutti la pagina.');Au.pick();this.send(c);mpUI();break}
+  case'gpk':if(!H)this.ev({t:'pkr',pk:this.pkd()});break;
+  case'pkr':if(H&&c&&c.id&&this.ask===c.id&&m.pk)this.vado(c.id,m.pk);break;
   case'where':if(H&&c&&c.id)this.send(c);break;
   case'bye':if(!H&&this.on){this.leave();toast('Chi ospitava è uscito: la stanza si è chiusa.')}break;
   case'full':this.fail('piena');break;
@@ -52,7 +54,7 @@ const Net={on:false,host:false,id:0,code:'',cs:new Map,G:new Map,names:{},pk:nul
   case's':if(H&&c&&c.id){m.i=c.id;this.state(m)}break;
   case'S':if(!H)this.snap(m);break;
   case'am':keepPk(m.n,m.pk,m.c);break;
-  case'park':if(!H){if(m.pk){this.pk=cleanPk(m.pk);keepPk(this.names[1],m.pk)}if(this.solo){this.sq=m.q;break}this.follow(()=>park(),m.q)}break;
+  case'park':if(!H){this.at=num(m.at)&&this.names[m.at]?m.at:1;if(m.pk){const k=this.apk=cleanPk(m.pk);if(this.at===1)this.pk=k;keepPk(this.names[this.at],m.pk)}if(this.solo){this.sq=m.q;if(this.at===this.id){this.solo=false;toast('Sono arrivati tutti nel tuo parco!');mpUI()}break}this.follow(()=>park(),m.q)}break;
   case'go':if(!H){this.solo=false;this.follow(()=>{this.spec=m;return start(m.isl)},m.q)}break;
   // rumori, catture, oggetti
   case'n':if(H&&c&&vec(m.p)&&num(m.r)){const r=Math.min(m.r,80),g=this.G.get(c.id);if(S.nonno)S.nonno.hear(m.p,r);for(const q of S.beasts)if((!S.park||q.act)&&!(g&&r<3&&g.in.cr&&alle(g,q)))q.hear(m.p,r,g)}break;
@@ -79,7 +81,12 @@ const Net={on:false,host:false,id:0,code:'',cs:new Map,G:new Map,names:{},pk:nul
   case'esc':{if(H)break;const q=S.beasts[m.b];if(m.o&&q&&S.park){q.pen.open=true;q.loose=true;S.esc={b:q,k:kind(q),t:0,lim:999,sir:0,rem:true};toast('ALLARME! È scappato: '+nm(q.rec))}else if(S.esc){const q=S.esc.b;q.pen.open=false;q.loose=false;S.esc=null;if(q.net)q.p=[q.net.x,0,q.net.z]}break}
   }},
  // porta un amico dove siamo noi: parco o isola
- send(c){const w=this.where();if(w==='p')this.raw(c.e,JSON.stringify({t:'park',pk:this.pkd(),q:this.sq}));else if(w==='i')this.raw(c.e,JSON.stringify({...this.last,...this.live(),q:this.sq}))},
+ send(c){const w=this.where();if(w==='p')this.raw(c.e,JSON.stringify(this.pkm()));else if(w==='i')this.raw(c.e,JSON.stringify({...this.last,...this.live(),q:this.sq}))},
+ // messaggio 'tutti al parco', con il padrone di casa
+ pkm(){return{t:'park',pk:this.at===1?this.pkd():this.apk,at:this.at,q:this.sq}},
+ // chi ospita porta tutti nel parco di un amico: prima chiede com'e' adesso
+ vai(i){const n=this.names[i];if(!this.host||!n)return;this.ask=i;this.to(i,{t:'gpk'});setTimeout(()=>{if(this.ask===i){const k=(this.par||{})[n];if(k&&k.pk)this.vado(i,k.pk);else{this.ask=0;toast('Il parco di '+n+' non risponde.');pause(false)}}},4000)},
+ vado(i,pk){this.ask=0;this.nat=i;this.apk=cleanPk(pk);keepPk(this.names[i],pk);show('pan',0);if(busy){this.nat=0;return}S.visit=S.vnext=null;park()},
  // chi e' ospite puo' andare nel proprio parco restando nella stanza
  mio(){if(!this.on||this.host)return;if(busy){setTimeout(()=>this.mio(),400);return}this.solo=true;for(const g of this.G.values())g.gone();this.G.clear();for(const o of['pan','mp','am','pause'])show(o,0);S.visit=S.vnext=null;park().then(()=>mpUI())},
  torna(){this.solo=false;for(const o of['pan','mp','am','pause'])show(o,0);if(this.hw==='i')this.ev({t:'where'});else park()},
