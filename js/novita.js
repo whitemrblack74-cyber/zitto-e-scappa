@@ -1,5 +1,7 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'2.8',d:'2 gennaio 2027',t:'Il filmato',l:[
+  ['Benvenuti','Chi entra per la prima volta vede un breve filmato con le isole e i dinosauri. Si può saltare. Per rivederlo: Come si gioca, poi Rivedi il filmato.']]},
  {n:'2.7',d:'2 gennaio 2027',t:'Laguna per tutti',l:[
   ['Sei posti in laguna','Nella laguna ora stanno sei animali: uno per ogni specie di fiume e palude. Ha anche una spiaggia e l’acqua bassa, così li vedi tutti.'],
   ['Cuccioli più veri','Niente più versetti finti: i cuccioli e gli anfibi ora usano versi di animali veri, e il Compsognato gracchia.'],
