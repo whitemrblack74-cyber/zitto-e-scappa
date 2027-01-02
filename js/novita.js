@@ -1,5 +1,8 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'3.7',d:'2 gennaio 2027',t:'Chi sta atterrando?',l:[
+  ['Volanti più rari','Ora un rettile volante atterra solo ogni 4-6 minuti: quando capita, non fartelo scappare.'],
+  ['Punto di domanda','Se non lo hai mai avvistato, al posto del nome vedi un punto di domanda. Scoprilo col binocolo o prendendo il suo DNA.']]},
  {n:'3.6',d:'2 gennaio 2027',t:'Segnala al volo',l:[
   ['Senza binocolo','Guarda un animale o un punto e premi L1 (V sulla tastiera, Segnala sul telefono). Sugli animali dura 10 secondi e li segue, su un punto resta finché non ne metti un altro.'],
   ['Corri con L2','Sul controller la corsa è su L2 o premendo la levetta sinistra.']]},
