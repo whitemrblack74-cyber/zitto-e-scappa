@@ -60,6 +60,7 @@ function insGot(m,c){const P=S.me,pl=['play','pause'].includes(S.st),g=Net.G.get
  case'su':if(m.o===1&&g&&P.st==='ok'&&!P.cu&&!(P.nosu>S.t)){if(P.cor)molla(P);P.st='su';P.su=m.i;P.drag=0;S.cT=false;P.bush=false;toast(g.nm+' ti ha sollevato. Salta per scendere.')}else if(m.o===0&&P.cu===m.i)P.cu=0;break;
  case'la':if(P.st==='su'&&vec(m.v)){P.su=0;P.st='ok';for(const l of P.rig.legs)l.on=true;P.nf=S.t+5;if(m.p){P.g=false;P.v=m.v.map(x=>clamp(x,-14,14));P.gait.reset(P.p,P.yaw,HW)}else{P.inv=Math.max(P.inv,1.2);P.knock(m.v.map(x=>clamp(x,-15,15)));toast('Volaaaa!')}}break;
  case'cu':if(P.hp<3){P.hp++;Au.win();puff(add(P.p,[0,1,0]),12,[2,.4,.5],{s:.8,u:2,z:.1,a:1,gw:0});toast((g?g.nm:'Un amico')+' ti ha dato un cuore!')}break;case'b5':if(g)cinque(P,g);break;case'sal':sal();break;
+ case'vl':{const b=S.beasts[m.b];if(Net.host&&c)Net.all(m,c.id);if(!b||b.s.k!=='fly')break;if(m.o&&!Net.host){if(vec(m.p))b.giu(m.p,num(m.d)?m.d:25)}else if(!m.o)b.via(1)}break;
  case'pg':if(Net.host&&c)Net.all(m,c.id);if(mettiS(m)){Au.beep(1.2);const b=S.beasts[m.b];toast(String(m.n).slice(0,14)+' segnala '+(m.b>=0?m.s&&b?'un '+b.s.n:'un animale':'un punto')+'.')}break;
  case'fi':if(Net.host&&c&&vec(m.p)){const q=Net.G.get(c.id);if(q)richiama(q)}break}}
 Items.corda=Items.cordb=()=>{const g=new Geo();g.ball([0,0,0],.085,n=>n[1]>0?hex('#d9b77a'):hex('#a8854e'),0,6);return g};

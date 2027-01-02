@@ -45,7 +45,7 @@ const Net={get comp(){return this.on&&Object.keys(this.names).length>1},solo:fal
   case'pkr':if(H&&c&&c.id&&this.ask===c.id&&m.pk)this.vado(c.id,m.pk);break;
   case'where':if(H&&c&&c.id)this.send(c);break;
   case'bye':if(!H&&this.on)Se.addio(m);break;
-  case'cr':case'ti':case'tp':case'tm':case'ca':case'cs':case'su':case'la':case'cu':case'b5':case'sal':case'pg':case'fi':insGot(m,c);break;
+  case'cr':case'ti':case'tp':case'tm':case'ca':case'cs':case'su':case'la':case'cu':case'b5':case'sal':case'pg':case'vl':case'fi':insGot(m,c);break;
   case'parto':case'psi':case'via':Se.got(m,c);break;
   case'nb':if(!H&&S.beasts&&!S.park&&Array.isArray(m.b)){const b=this.nasce(m.b,S.beasts.length);if(b)b.g=[b]}break;
   case'full':this.fail('piena');break;

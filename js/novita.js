@@ -1,5 +1,8 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'3.5',d:'2 gennaio 2027',t:'Giù dal cielo',l:[
+  ['I volanti atterrano','Ogni tanto un rettile volante scende a terra per una ventina di secondi: il gioco te lo segnala. Avvicinati accucciato, da dietro, e preleva il DNA senza arpione. Se ti vede o ti sente vola via.'],
+  ['La torcia si vede da lontano','Di notte, con la torcia accesa, i cacciatori ti vedono anche da molto lontano, se niente li copre.']]},
  {n:'3.4',d:'2 gennaio 2027',t:'Buio pesto',l:[
   ['La notte è notte','Sulle isole di notte non si vede niente senza torcia. Vedi anche quelle degli amici.'],
   ['Spegni e sparisci','La torcia ti fa vedere da lontano. Se ti inseguono, spegnila: non ti vedono più. Ma se corri ti sentono e ti vengono dietro: cammina o accucciati.']]},
