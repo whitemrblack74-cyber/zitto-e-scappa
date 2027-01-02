@@ -13,7 +13,7 @@ const Au={on:false,k:1,init(){if(this.c){this.c.resume();return}try{const c=this
  step(v,p,sand){this.noise(v*.6,sand?900:520,1.2,.09,p)},thud(v,p){this.tone(v*1.2,95,32,.5,p,'sine',0,.005,1.5);this.noise(v*.9,260,.7,.32,p,'lowpass',90,1.5)},
  growl(p,H=3,w){if(Campioni.suona(Math.random()<.5?'orso1':'orso2',{p,v:.8,r:clamp(Math.pow(1.5/Math.max(.35,H),.42),.5,1.7)*rnd(.94,1.06),F:1.3}))return;const k=Math.pow(3/Math.max(.3,H),.55);this.tone(.5,85*k,55*k,w?.9:1.2,p,'sawtooth',14,.12,1,500*k);this.noise(.7,300*k,1.6,w?.8:1.1,p,'bandpass',180*k,1,21)},
  // una voce per famiglia, piu' grave quanto piu' l'animale e' grosso. I versi veri non si conoscono.
- voice(b,loud){const s=b.s,p=b.pos||b.p,k=s.k,id=b.id,H=s.H,f=Math.pow(3/Math.max(.25,H),.6)*(b.bb?1.25:1),v=loud?1.3:.7,F=loud?3:2;if(!b.bb&&Campioni.voce(b,loud,p,v,F))return;
+ voice(b,loud){const s=b.s,p=b.pos||b.p,k=s.k,id=b.id,H=s.H,f=Math.pow(3/Math.max(.25,H),.6)*(b.bb?1.25:1),v=loud?1.3:.7,F=loud?3:2;if(b.bb?Campioni.cucciolo(b,p):Campioni.voce(b,loud,p,v,F))return;
   if(b.bb){for(let i=0;i<3;i++)this.later(i*190,()=>this.tone(.5,620*f*.6,(i%2?820:420)*f*.6,.17,p,'triangle',26,.015,1.6))}
   else if(id==='para'){this.tone(v,118,112,2.1,p,'sawtooth',4,.25,F,900);this.tone(v*.7,177,236,2,p,'triangle',5,.5,F);this.later(900,()=>this.tone(v*.6,236,170,1.4,p,'triangle',5,.2,F))}
   else if(k==='hunt'){this.tone(v*1.2,62*f,40*f,2.1,p,'sawtooth',11,.25,F,420);this.noise(v*1.6,420*f,1,1.9,p,'bandpass',170,F,23);this.noise(v*.8,1100*f,1.2,1.3,p,'bandpass',500,F,31);this.tone(v,46,34,2.4,p,'sine',0,.3,F)}

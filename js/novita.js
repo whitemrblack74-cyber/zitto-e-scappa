@@ -1,5 +1,7 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'2.4',d:'2 gennaio 2027',t:'Ognuno la sua voce',l:[
+  ['Versi veri per tutti','Dopo i predatori tocca agli altri: volanti, becchi d’anatra, piccoletti, anfibi e cuccioli. Anche quelli con le corna e i corazzati hanno versi nuovi.']]},
  {n:'2.3',d:'2 gennaio 2027',t:'Il parco ti segue',l:[
   ['Un salvataggio per tutti i dispositivi','Dal menu premi Salvataggio, scegli un nome e un codice segreto. Mettili una volta anche sull’altro dispositivo: da lì in poi giochi sul telefono, spegni, e sul computer ritrovi tutto.'],
   ['Niente parchi persi','Il gioco salva online da solo. Se hai giocato su due dispositivi insieme, ti chiede quale parco tenere.'],
