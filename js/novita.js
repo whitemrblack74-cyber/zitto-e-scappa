@@ -1,5 +1,10 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'4.1',d:'2 gennaio 2027',t:'Parla piano',l:[
+  ['Chat vocale','Si accende dalle impostazioni e vale per la tua compagnia. Vicini vi sentite a voce, lontani sulla stessa isola si accende da sola la radiolina. In posti diversi vi sentite normalmente.'],
+  ['I dinosauri ti sentono','Se parli forte li attiri, ma solo quelli della tua isola. Nelle impostazioni c’è la barra per provare la voce.'],
+  ['Microfono attivo','Sì o No, dalle impostazioni o dalla pausa: così ti muti quando vuoi.'],
+  ['Suoni in 3D','Un verso lontano a sinistra lo senti piano a sinistra. Se ti giri, lo senti davanti.']]},
  {n:'4.0',d:'2 gennaio 2027',t:'L’isola si sveglia',l:[
   ['Eventi a sorpresa','Temporali che coprono i vostri passi, branchi in fuga che travolgono tutto, e qualcosa di grosso che ogni tanto sente la barca e arriva al molo.'],
   ['Impronte','Gli animali più rari lasciano tracce leggere sul terreno. Accucciati, leggile e seguile.'],

@@ -1,0 +1,50 @@
+// Chat vocale della compagnia. Ogni coppia di amici si collega direttamente; il microfono resta qui finche' non la accendi.
+// Vicini: voce in 3D che cala con la distanza. Lontani sulla stessa isola: radiolina. In posti diversi: voce pulita.
+Save.vo=Object.assign({on:0,mic:1},Save.vo);Save.vV=Save.vV??.8;Save.vS=Save.vS??.5;
+const VR=[20,27];// fin dove si sente a voce, e da dove c'e' solo la radio
+const Vo={id:'',peer:null,F:new Map,lv:0,pk:0,fl:.006,st:'',nt:0,err:'',
+ vol(){if(this.g)this.g.gain.value=Save.vV**2*1.7},
+ stato(t){this.st=t;voUI()},
+ async accendi(){if(this.peer||this.acc||!Save.vo.on)return;if(!CLOUD||!Save.gr){this.stato('Funziona nella tua compagnia: aprila o entraci da Amici.');return}this.acc=1;try{Au.init();if(!Au.on)throw 0;const c=Au.c;if(!this.g){this.g=c.createGain();this.vol();this.g.connect(Au.end)}
+   await this.micro();await Net.lib();if(!Save.vo.on)return;const s=rid(6),p=this.peer=new Peer('zev'+Save.cl.id+s,{config:{iceServers:ICE()}});p.on('open',()=>{if(this.peer!==p)return;this.id=s;this.stato('');Am.beat(true)});p.on('call',k=>this.arriva(k));p.on('disconnected',()=>setTimeout(()=>{try{this.peer===p&&!p.destroyed&&p.reconnect()}catch(e){}},2000));p.on('error',e=>{if(this.peer!==p||e&&e.type==='peer-unavailable')return;if(!this.id){this.spegni();this.stato('Non riesco a collegarmi: riprovo tra poco.');setTimeout(()=>this.accendi(),15000)}})}catch(e){this.spegni();this.stato('La chat vocale non parte su questo dispositivo.')}finally{this.acc=0}},
+ // senza permesso si ascolta soltanto
+ async micro(){if(this.mic)return;const c=Au.c;try{const m=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false}});if(!Save.vo.on){m.getTracks().forEach(t=>t.stop());return}this.mic=m;this.err='';const a=this.an=c.createAnalyser();a.fftSize=1024;this.ms=c.createMediaStreamSource(m);this.ms.connect(a);this.loc=m;this.muto()}catch(e){this.err='Il microfono non è permesso: tu senti gli altri, loro non sentono te. Permettilo nelle impostazioni del browser.';this.loc=this.loc||c.createMediaStreamDestination().stream}},
+ muto(){if(this.mic)for(const t of this.mic.getAudioTracks())t.enabled=!!Save.vo.mic;if(!Save.vo.mic)this.lv=this.pk=0},
+ spegni(){for(const i of[...this.F.keys()])this.via(i);const p=this.peer;this.peer=null;try{p&&p.destroy()}catch(e){}if(this.mic)this.mic.getTracks().forEach(t=>t.stop());try{this.ms&&this.ms.disconnect()}catch(e){}this.mic=this.ms=this.an=this.loc=null;this.lv=this.pk=0;if(this.id){this.id='';Am.beat(true)}this.stato('')},
+ via(i){const f=this.F.get(i);if(!f)return;this.F.delete(i);try{f.k.close()}catch(e){}for(const n of f.N||[])try{n.disconnect()}catch(e){}if(f.el){f.el.srcObject=null;f.el.remove()}voUI()},
+ // gli amici in linea con la voce accesa: id e codice della loro linea
+ altri(){const o=new Map;for(const[i,f]of Object.entries(Am.m)){if(i===Save.cl.id||!f||!f.n||!Am.on(f))continue;let x=[];try{x=JSON.parse(f.x)}catch(e){}if(/^[a-z0-9]{6}$/.test(x[11]||''))o.set(i,{s:x[11],n:f.n,l:x[9]})}return o},
+ // tra due chiama sempre lo stesso, cosi' non ci si incrocia
+ giro(){if(!this.peer||!this.id)return;const A=this.altri(),n=performance.now();for(const[i,f]of this.F){const a=A.get(i),c=f.k.peerConnection&&f.k.peerConnection.connectionState;if(!a||a.s!==f.s||c==='failed'||c==='closed'||!f.ok&&n-f.t>20000)this.via(i);else f.n=a.n}for(const[i,a]of A)if(!this.F.has(i)&&Save.cl.id<i&&!((this.rip||{})[i]>n)){(this.rip=this.rip||{})[i]=n+12000;this.attacca(i,a.s,a.n,this.peer.call('zev'+i+a.s,this.loc,{metadata:{i:Save.cl.id,s:this.id}}))}},
+ arriva(k){const m=k.metadata||{},a=this.altri().get(m.i);if(!Am.m[m.i]||k.peer!=='zev'+m.i+m.s){try{k.close()}catch(e){}return}this.via(m.i);k.answer(this.loc);this.attacca(m.i,m.s,a?a.n:Am.m[m.i].n,k)},
+ attacca(i,s,n,k){if(!k)return;const f={i,s,n,k,t:performance.now(),lv:0,N:[]};this.F.set(i,f);k.on('stream',r=>{if(this.F.get(i)!==f||f.ok)return;f.ok=1;this.fili(f,r);voUI()});k.on('close',()=>{if(this.F.get(i)===f)this.via(i)});k.on('error',()=>{if(this.F.get(i)===f)this.via(i)})},
+ // tre strade per la stessa voce: nell'aria, per radio, pulita
+ fili(f,r){const c=Au.c,el_=f.el=document.createElement('audio');el_.muted=true;el_.autoplay=true;el_.setAttribute('playsinline','');el_.srcObject=r;const pl=el_.play();pl&&pl.catch&&pl.catch(()=>{});const G=v=>{const g=c.createGain();g.gain.value=v;f.N.push(g);return g},B=(t,q,Q=.7)=>{const b=c.createBiquadFilter();b.type=t;b.frequency.value=q;b.Q.value=Q;f.N.push(b);return b},s=c.createMediaStreamSource(r);f.N.push(s);f.an=c.createAnalyser();f.an.fftSize=512;f.N.push(f.an);s.connect(f.an);
+  const pn=f.pn=c.createPanner();f.N.push(pn);pn.panningModel='HRTF';pn.rolloffFactor=0;f.lp=B('lowpass',16000);f.g1=G(0);s.connect(f.g1);f.g1.connect(f.lp);f.lp.connect(pn);pn.connect(this.g);
+  const h=B('highpass',520),w=c.createWaveShaper(),l=B('lowpass',2700,1.1),m=B('peaking',1500,1);m.gain.value=7;const cv=new Float32Array(257);for(let k=0;k<257;k++){const x=k/128-1;cv[k]=Math.tanh(x*7)*.62}w.curve=cv;f.N.push(w);f.g2=G(0);s.connect(h);h.connect(m);m.connect(w);w.connect(l);l.connect(f.g2);f.g2.connect(this.g);
+  const fr=c.createBufferSource(),fb=B('bandpass',1900,.6);fr.buffer=Au.nb;fr.loop=true;f.g4=G(0);fr.connect(fb);fb.connect(f.g4);f.g4.connect(this.g);fr.start();f.N.push({disconnect(){try{fr.stop()}catch(e){}fr.disconnect()}});f.g3=G(0);s.connect(f.g3);f.g3.connect(this.g)},
+ rms(a){const d=this.bf&&this.bf.length===a.fftSize?this.bf:this.bf=new Float32Array(a.fftSize);a.getFloatTimeDomainData(d);let s=0;for(const x of d)s+=x*x;return Math.sqrt(s/d.length)},
+ // quanto forte sto parlando: 0 zitto, 1 voce normale, 3 e oltre urlo
+ forza(){return this.lv/(.05*Math.pow(2,(.5-Save.vS)*4))},
+ raggio(x){return x<.45?0:clamp(10*Math.pow(x,.95),4,75)},
+ tick(){if(!this.peer||!Au.on)return;const c=Au.c,t=c.currentTime,P=S.me,sul=S.world&&P&&['play','pause'].includes(S.st),set=(g,v)=>g.gain.setTargetAtTime(v,t,.05);
+  if(this.an&&Save.vo.mic){const r=this.rms(this.an);this.fl=Math.min(.03,r<this.fl?r:this.fl+(r-this.fl)*.002);const v=Math.max(0,r-this.fl*1.5);this.lv=v>this.lv?v:this.lv*.8+v*.2;this.pk=Math.max(this.pk,this.lv);
+   // solo nella partita di chi parla: ogni isola sente i suoi
+   if(S.st==='play'&&!S.park&&S.ii>=0&&performance.now()>this.nt){const m=this.pk;this.pk=0;this.nt=performance.now()+340;const l=this.lv;this.lv=m;const R=this.raggio(this.forza());this.lv=l;if(R&&!['mouth','ko','aboard'].includes(P.st)){noise(P.p,R,{who:P});if(R>26&&!S.said.vo){S.said.vo=1;toast('Abbassa la voce: i dinosauri ti sentono davvero.')}}}}
+  for(const f of this.F.values()){if(!f.ok)continue;f.lv=Math.max(this.rms(f.an),f.lv*.82);const g=sul&&[...Net.G.values()].find(g=>g.nm===f.n),par=f.lv>.012,wa=f.m;
+   if(g){const d=dist(g.p,P.p),k=sstep(VR[0],VR[1],d);f.m=k>.5?'radio':'qui';Au.metti(f.pn,add(g.p,[0,1.2,0]),1);set(f.g1,(1-k)*1.15/(1+d*d/70));f.lp.frequency.setTargetAtTime(mix(16000,2400,clamp(d/VR[1])),t,.1);set(f.g2,k*.75);set(f.g3,0);
+    // la radiolina si apre e si chiude con un clic
+    if(k>.5&&par&&!f.rd){f.rd=1;this.clic(1)}else if(f.rd&&(k<.5||!par&&(f.si=(f.si||0)+1)>6)){f.rd=0;this.clic(0)}if(par)f.si=0;set(f.g4,f.rd?.016:0)}
+   else{f.m='via';f.rd=0;set(f.g1,0);set(f.g2,0);set(f.g4,0);set(f.g3,.95)}f.par=par}
+  voHud()},
+ clic(a){const c=Au.c,t=c.currentTime,s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();s.buffer=Au.nb;b.type='bandpass';b.frequency.value=a?2300:1700;b.Q.value=.8;g.gain.setValueAtTime(a?.28:.34,t);g.gain.exponentialRampToValueAtTime(.0005,t+(a?.07:.16));s.connect(b);b.connect(g);g.connect(this.g);s.start(t,Math.random()*2);s.stop(t+.2);if(a){const o=c.createOscillator(),h=c.createGain();o.frequency.value=1250;h.gain.setValueAtTime(.05,t+.05);h.gain.exponentialRampToValueAtTime(.0005,t+.14);o.connect(h);h.connect(this.g);o.start(t+.05);o.stop(t+.16)}}};
+setInterval(()=>Vo.tick(),80);setInterval(()=>{if(Save.vo.on&&Save.gr&&!Vo.peer&&!Vo.acc&&Au.on&&!document.hidden&&performance.now()>(Vo.rt||0)){Vo.rt=performance.now()+20000;Vo.accendi()}Vo.giro()},2000);
+addEventListener('pagehide',()=>{try{Vo.peer&&Vo.peer.destroy()}catch(e){}});
+// ---- chi sta parlando, in alto a destra
+let vhK='';function voHud(){const L=[];if(Save.vo.on&&S.st==='play'){for(const f of Vo.F.values())if(f.par)L.push((f.m==='radio'?'Radio: ':'')+f.n);if(Vo.mic&&!Save.vo.mic)L.push('Microfono spento')}const k=L.join('|');if(k===vhK)return;vhK=k;$('vop').replaceChildren(...L.map(t=>el('p',/^Micro/.test(t)?'mu':/^Radio/.test(t)?'ra':'',t)))}
+function micT(v){if(!Save.vo.on)return;Save.vo.mic=(v??!Save.vo.mic)?1:0;store();Vo.muto();Au.ui();voUI();if(S.st==='play')toast(Save.vo.mic?'Microfono acceso.':'Microfono spento: non ti sente nessuno.')}
+function voUI(){const on=!!Save.vo.on,t=(b,v)=>{b.className='tg'+(v?' on':'');b.setAttribute('aria-pressed',!!v);b.lastChild.textContent=v?'Sì':'No'};t($('vob'),on);t($('vom'),Save.vo.mic);$('vom').disabled=!on;$('vox').hidden=!on;$('pmi').hidden=!on;$('pmi').textContent='Microfono: '+(Save.vo.mic?'acceso':'spento');const n=[...Vo.F.values()].filter(f=>f.ok).map(f=>f.n);$('vos').textContent=!on?'':Vo.st||(!Vo.id?'Mi collego…':n.length?'Collegato con '+n.join(', ')+'.':'Accesa. Aspetto gli amici con la chat vocale accesa.')+(Vo.err?' '+Vo.err:'')}
+function voInit(){$('vob').onclick=()=>{Save.vo.on=Save.vo.on?0:1;store();Au.init();Au.ui();if(Save.vo.on)Vo.accendi();else Vo.spegni();voUI()};$('vom').onclick=()=>micT();$('pmi').onclick=()=>micT();voUI();
+ // barra di prova: quanto ti sentirebbero
+ setInterval(()=>{if($('opt').classList.contains('off')||!Save.vo.on)return;const r=Vo.raggio(Vo.forza());$('vol_').style.transform='scaleX('+clamp(r/60).toFixed(3)+')';$('vot').textContent=!Save.vo.mic?'Microfono spento':r?r<12?'Piano: ti sente solo chi è vicino ('+Math.round(r)+' m)':r<28?'Forte come una corsa ('+Math.round(r)+' m)':'Urlo: ti sentono ovunque ('+Math.round(r)+' m)':'Zitto';voUI()},150)}
+voInit();
