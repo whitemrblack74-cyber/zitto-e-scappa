@@ -1,5 +1,10 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'2.7',d:'2 gennaio 2027',t:'Laguna per tutti',l:[
+  ['Sei posti in laguna','Nella laguna ora stanno sei animali: uno per ogni specie di fiume e palude. Ha anche una spiaggia e l’acqua bassa, così li vedi tutti.'],
+  ['Cuccioli più veri','Niente più versetti finti: i cuccioli e gli anfibi ora usano versi di animali veri, e il Compsognato gracchia.'],
+  ['Niente interruzioni in missione','Se esce una patch mentre sei su un’isola, l’aggiornamento arriva solo quando torni al parco.'],
+  ['Compagnia con un link','Chi apre un tuo link, dell’invito, del parco o della stanza, scrive il nome ed entra subito nella compagnia.']]},
  {n:'2.6',d:'2 gennaio 2027',t:'Cornuti rifatti',l:[
   ['Triceratopo, Diabloceratopo e parenti','Testa grande, becco, collare vero e colorato, zampe con dita e una corsa più credibile. Rifatti tutti e nove, cuccioli compresi. Anche la voce è nuova: muggiti bassi e sbuffi, al posto del verso da gorilla.']]},
  {n:'2.4',d:'2 gennaio 2027',t:'Ognuno la sua voce',l:[
@@ -10,7 +15,7 @@ const PATCH=[
   ['Versi veri','I predatori, i colli lunghi, quelli con le corna e i raptor ora hanno versi registrati. Ogni specie suona più grave o più acuta secondo la sua taglia.']]},
  {n:'2.2',d:'2 gennaio 2027',t:'Aggiornamenti automatici',l:[
   ['Le novità escono sempre','Alla prima apertura dopo una patch il messaggio esce a tutti, anche a chi ha appena iniziato.'],
-  ['Si aggiorna da solo','Se il gioco è rimasto aperto e nel frattempo esce una patch, te lo dice e si aggiorna con un tocco. Il parco resta salvato.']]},
+  ['Si aggiorna da solo','Se il gioco è rimasto aperto e nel frattempo esce una patch, te lo dice quando sei al parco e si aggiorna con un tocco. Il parco resta salvato.']]},
  {n:'2.1',d:'2 gennaio 2027',t:'Segnali e schede',l:[
   ['Segnali con il binocolo','Premi Usa mentre guardi. Su un animale il segnale dura 10 secondi e lo segue. Su un punto qualsiasi resta lì finché non ne metti un altro. Si vede anche sulla mappa. Sul telefono la scheda dell’animale non copre più la lente.'],
   ['Cosa stai incubando','Prima di mettere il DNA in incubatrice vedi la foto, se è carnivoro o erbivoro, che recinto gli serve, quanta fama ti dà e se hai posto.'],
@@ -34,8 +39,10 @@ function novitaPrima(poi){$('nvb').textContent='Novità '+PATCH[0].n;if(Save.pat
 function novitaInit(){$('novx').onclick=()=>{if(nuovaV){aggiorna();return}show('nov',0);Save.patch=PATCH[0].n;store();Au.init();Au.ui();const f=novPoi;novPoi=null;if(f)f()};{const g=$('pk').onclick;$('pk').onclick=e=>{if(!novitaPrima(()=>g(e)))g(e)}}$('nvb').onclick=()=>{Au.init();Au.ui();novita(true)}}
 
 // ---- il gioco rimasto aperto si accorge da solo che e' uscita una versione nuova
-const MIAV=+(/v=(\d+)/.exec((document.querySelector('script[src*="novita.js"]')||{}).src)||[])[1]||0;let nuovaV=0,avvV=0;
+const MIAV=+(/v=(\d+)/.exec((document.querySelector('script[src*="novita.js"]')||{}).src)||[])[1]||0;let nuovaV=0;
+// in missione su un'isola non si disturba: se ne riparla al parco
+const sulCampo=()=>!S.park&&S.ii>=0&&['play','pause','load'].includes(S.st);
 function aggiorna(){store();const u=new URL(location.href);u.searchParams.set('a',nuovaV);location.replace(u)}
 async function cercaV(){if(!MIAV||document.hidden)return;try{if(!nuovaV){const r=await fetch('versione.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=parseInt(await r.text(),10);if(!(n>MIAV))return;if(new URL(location.href).searchParams.get('a')===String(n))return;nuovaV=n}
- if(S.st==='title'){aggiorna();return}if(S.park&&S.st==='play'&&!S.esc&&!Net.G.size||S.st==='pause'){$('novt').textContent='È uscita una patch nuova';$('novl').replaceChildren(el('p','','Il tuo parco è salvato. Premi e si aggiorna in pochi secondi.'));$('novx').textContent='Aggiorna ora';show('nov',1);if(S.st==='play')S.st='pause'}else if(S.st==='play'&&avvV<performance.now()){avvV=performance.now()+600000;toast('È uscita una patch: torna al parco per aggiornare.')}}catch(e){}}
-setInterval(cercaV,90000);document.addEventListener('visibilitychange',()=>setTimeout(cercaV,1200));setTimeout(cercaV,15000);
+ if(S.st==='title'){aggiorna();return}if(sulCampo()||S.esc||!S.park||!['play','pause'].includes(S.st)||!$('nov').classList.contains('off'))return;if(S.st==='play'){S.st='pause';document.exitPointerLock&&document.exitPointerLock()}$('novt').textContent='È uscita una patch nuova';$('novl').replaceChildren(el('p','','Il tuo parco è salvato. Premi e si aggiorna in pochi secondi.'));$('novx').textContent='Aggiorna ora';show('nov',1)}catch(e){}}
+setInterval(cercaV,90000);setInterval(()=>{if(nuovaV)cercaV()},3000);document.addEventListener('visibilitychange',()=>setTimeout(cercaV,1200));setTimeout(cercaV,15000);
