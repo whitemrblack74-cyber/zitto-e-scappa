@@ -1,5 +1,7 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'4.3',d:'2 gennaio 2027',t:'Sorprese rare',l:[
+  ['Eventi più rari','Temporali, branchi in fuga e visite al molo ora capitano solo ogni tanto: in molte spedizioni non succede niente.']]},
  {n:'4.2',d:'2 gennaio 2027',t:'Mi senti?',l:[
   ['Microfono più sensibile','Prima una voce normale non veniva quasi sentita. Ora sì, e mentre parli in gioco vedi Stai parlando.'],
   ['Chi dorme si sveglia','Se alzi la voce o corri vicino a un animale che dorme, lo svegli. Finché dorme resta immobile.'],

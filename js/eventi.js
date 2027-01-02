@@ -15,16 +15,16 @@ function carica(){const A=[S.me,...Net.G.values()].filter(p=>['ok','tum','drive'
 // un grande cacciatore sente la barca
 function guardiano(k){const A=[S.me,...Net.G.values()],W=S.world,D=k.p0,H=S.hunters.filter(b=>!b.s.wet&&!b.hk&&!(b.lg>0)&&!b.tir&&!b.bt&&!['chase','bite','grab','gloat'].includes(b.st)).sort((a,b)=>b.s.H-a.s.H).slice(0,3);if(!H.length)return false;const b=H[Math.random()*H.length|0],ld=Math.hypot(b.p[0]-D[0],b.p[2]-D[2]);if(ld>115||ld<50){let c=null;for(let i=0;i<300&&!c;i++){const q=W.free[Math.random()*W.free.length|0],e=Math.hypot(q[0]-D[0],q[1]-D[2]);if(e>78&&e<110&&A.every(p=>Math.hypot(p.p[0]-q[0],p.p[2]-q[1])>48))c=q}if(!c)return false;b.p=[c[0],HH(c[0],c[1]),c[1]];b.home=[...b.p];b.gait.reset(b.p,b.yaw,HH)}b.hp=[k.a!==undefined?D[0]-Math.sin(k.a)*9:D[0],0,k.a!==undefined?D[2]-Math.cos(k.a)*9:D[2]];b.tg=[...b.hp];b.aw=0;b.set('seek',45);b.last=S.t;lancia_ev({k:'c',p:r3(b.p)});return true}
 function eventi(dt){
- if(S.evW!==S.world){S.evW=S.world;S.evT=rnd(130,230);S.evC=0;S.evU='';S.rain=0;S.piog=S.piog0||0;S.piog0=0;S.lampo=0;S.mandr=0}
+ if(S.evW!==S.world){S.evW=S.world;S.evT=rnd(300,1000);S.evC=0;S.evU='';S.rain=0;S.piog=S.piog0||0;S.piog0=0;S.lampo=0;S.mandr=0}
  if(S.park||S.isl.fin){S.piog=0;S.rain=0;return}
  S.piog=Math.max(0,S.piog-dt);S.rain+=clamp((S.piog>6?1:0)-S.rain,-dt/6,dt/7);
  if(S.rain>.02){pioggiaS(dt);if(S.rain>.5&&S.isl.bio!=='neve'&&S.isl.bio!=='vulcano'){S.luT=(S.luT??rnd(5,9))-dt;if(S.luT<0){S.luT=rnd(9,18);S.lampo=1;const a=rnd(TAU),p=add(S.me.p,[Math.sin(a)*120,40,Math.cos(a)*120]);Au.later(rnd(700,2200),()=>{Au.noise(1.8,120,.6,3.2,p,'lowpass',42,7);Au.noise(.9,420,.7,1.1,p,'lowpass',90,7)})}}}S.lampo=Math.max(0,S.lampo-dt*1.6);
  if(S.mandr>S.t)for(const b of S.beasts)if(b.st==='flee'&&b.sp>3&&b.s.H>1.2&&Math.random()<dt*7&&dist(b.p,S.eye)<90)puff(b.p,1,[.74,.66,.48],{r:b.s.H*.5,s:1,u:1.2,z:.7,l:1.5,a:.5});
  if(S.st!=='play'||Net.on&&!Net.host)return;const P=S.me;
  // la barca chiama: a volte arriva anche qualcun altro
- for(const d of S.docks){if(!(d.eng>0))d.cac=0;else if(!d.cac&&d.eng<1&&d.eng>.04){d.cac=1;if(!S.evC&&Save.exp>2&&Math.random()<.4&&guardiano(d))S.evC=1}}
+ for(const d of S.docks){if(!(d.eng>0))d.cac=0;else if(!d.cac&&d.eng<1&&d.eng>.04){d.cac=1;if(!S.evC&&Save.exp>2&&Math.random()<.12&&guardiano(d))S.evC=1}}
  if(S.docks.some(d=>d.eng>0)||S.hunters.some(b=>['chase','bite','grab'].includes(b.st)))return;
- S.evT-=dt;if(S.evT>0)return;S.evT=rnd(190,320);const k=S.evU==='p'?'b':S.evU==='b'?'p':Math.random()<.5?'p':'b';if(k==='b'&&Save.exp>2){if(!carica())S.evT=25}else if(k==='p'||S.evU!=='p')lancia_ev({k:'p',d:Math.round(rnd(65,95))})}
+ S.evT-=dt;if(S.evT>0)return;S.evT=rnd(720,1300);const k=S.evU==='p'?'b':S.evU==='b'?'p':Math.random()<.5?'p':'b';if(k==='b'&&Save.exp>2){if(!carica())S.evT=25}else if(k==='p'||S.evU!=='p')lancia_ev({k:'p',d:Math.round(rnd(65,95))})}
 // rumore della pioggia
 function pioggiaS(){if(!Au.on)return;if(!Au.pio){const c=Au.c,s=c.createBufferSource(),b=c.createBiquadFilter(),g=Au.pio=c.createGain();s.buffer=Au.nb;s.loop=true;b.type='bandpass';b.frequency.value=1900;b.Q.value=.35;g.gain.value=0;s.connect(b);b.connect(g);g.connect(Au.am);s.start()}}
 setInterval(()=>{if(Au.pio){const v=S.st==='play'&&!S.park?S.rain*(S.isl.bio==='neve'||S.isl.bio==='vulcano'?.25:.5)*(S.me&&S.me.safe?.4:1):0;Au.pio.gain.value+=(v-Au.pio.gain.value)*.25}},120);
