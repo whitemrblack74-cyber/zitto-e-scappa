@@ -1,5 +1,7 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'2.9',d:'2 gennaio 2027',t:'Meno notifiche',l:[
+  ['Solo ritrovamenti importanti','L’avviso agli amici parte solo per un animale leggendario o speciale ★. Gli epici non avvisano più.']]},
  {n:'2.8',d:'2 gennaio 2027',t:'Il filmato',l:[
   ['Benvenuti','Chi entra per la prima volta vede un breve filmato con le isole e i dinosauri. Si può saltare. Per rivederlo: Come si gioca, poi Rivedi il filmato.']]},
  {n:'2.7',d:'2 gennaio 2027',t:'Laguna per tutti',l:[
