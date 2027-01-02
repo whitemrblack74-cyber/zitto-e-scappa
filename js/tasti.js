@@ -16,7 +16,8 @@ function tastiL(P){const L=[],st=P.st;if(S.zoom){L.push(['usa','Segnala'],['attr
  if(st==='climb')return[['salta',P.cl&&P.cl.b.done?'Scivola giù':'Lasciati andare']];
  if(st==='hide')return[['usa','Esci']];if(st==='drive'||st==='pass')return[['usa','Scendi']];if(!['ok','tum'].includes(st))return L;
  if(S.tir)return[['usa','Tira a raffica!']];
- L.push(['attr',attrezzoT(P)],['salta','Salta'],['giu',S.cT?'Alzati':'Accucciati']);if(own().length>1&&!P.cu)L.push(['cambia','Cambia attrezzo']);if(Save.own.cesp&&!P.cu)L.push(['cesp',P.bush?'Togli il cespuglio':'Fai il cespuglio']);if(Net.comp&&!S.park)L.push(['fischia',[...Net.G.values()].some(g=>S.beasts.some(b=>b.st==='chase'&&b.tp===g))?'Fischia: vengono da te!':'Fischia']);if(S.night&&!S.park)L.push(['torcia',S.lampOn?'Spegni la torcia':'Accendi la torcia']);L.push(['mappa','Mappa']);return L}
+ if(S.night&&!S.park&&S.chased&&S.lampOn)L.push(['torcia','Spegni la torcia: non ti vede']);
+ L.push(['attr',attrezzoT(P)],['salta','Salta'],['giu',S.cT?'Alzati':'Accucciati']);if(own().length>1&&!P.cu)L.push(['cambia','Cambia attrezzo']);if(Save.own.cesp&&!P.cu)L.push(['cesp',P.bush?'Togli il cespuglio':'Fai il cespuglio']);if(Net.comp&&!S.park)L.push(['fischia',[...Net.G.values()].some(g=>S.beasts.some(b=>b.st==='chase'&&b.tp===g))?'Fischia: vengono da te!':'Fischia']);if(S.night&&!S.park&&!(S.chased&&S.lampOn))L.push(['torcia',S.lampOn?'Spegni la torcia':'Accendi la torcia']);L.push(['mappa','Mappa']);return L}
 let tsT=0,tsK='';function tastiUI(dt){tsT-=dt;if(tsT>0)return;tsT=.12;const P=S.me,B=$('tasti'),m=modoT(),c=S.can;document.body.classList.toggle('gp',GP.on&&m!=='kb');
  // sul telefono sono i pulsanti stessi a dire cosa fanno
  if(m==='tc'){const g=P.cu&&Net.G.get(P.cu),t=S.zoom?'Abbassa':g?'Lancia '+g.nm:S.drone.on?'Richiama':P.tool==='sasso'?'Sasso':TOOLS[P.tool];put('bt2',t);put('bu',S.zoom?'Segnala':'Usa');put('bj',P.st==='su'?'Scendi':'Salta');put('bc',S.cT?'Su':'Giù');B.hidden=true;return}

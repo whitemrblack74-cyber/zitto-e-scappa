@@ -1,5 +1,8 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'3.4',d:'2 gennaio 2027',t:'Buio pesto',l:[
+  ['La notte è notte','Sulle isole di notte non si vede niente senza torcia. Vedi anche quelle degli amici.'],
+  ['Spegni e sparisci','La torcia ti fa vedere da lontano. Se ti inseguono, spegnila: non ti vedono più. Ma se corri ti sentono e ti vengono dietro: cammina o accucciati.']]},
  {n:'3.3',d:'2 gennaio 2027',t:'I tasti sullo schermo',l:[
   ['Te lo dice il gioco','In basso a destra vedi cosa fa ogni tasto in quel momento, con i simboli del tuo controller o le lettere della tastiera. Sul telefono cambiano i pulsanti. Si spegne dalle Impostazioni.'],
   ['Con un amico vicino','Tocco breve di Usa: batti il cinque. Tienilo premuto: lo prendi in braccio, anche se è in piedi, o gli dai un cuore se è ferito. Poi il tasto dell’attrezzo lo lancia.'],
