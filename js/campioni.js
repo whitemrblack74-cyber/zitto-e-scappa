@@ -1,7 +1,7 @@
 // Versi registrati, tutti liberi da diritti (CC0), da OpenGameArt: "T-Rex calls", "Bear Growls"
 // "Camel Groan", "Vulture Imitation" e "Peacock Chirp" di AntumDeluge.
 // Si caricano in sottofondo; finche' non ci sono, o se la rete manca, restano quelli sintetizzati.
-const Campioni={N:['sbuffo1','sbuffo2','basso1','basso2','verso1','verso2','verso3','ruggito1','ruggito2','orso1','orso2','cammello1','cammello2','cammello3','avvoltoio','pavone','asino'],b:{},on:false,
+const Campioni={N:['sbuffo1','sbuffo2','basso1','basso2','verso1','verso2','verso3','ruggito1','ruggito2','orso1','orso2','cammello1','cammello2','cammello3','avvoltoio','pavone'],b:{},on:false,
  async carica(){if(this.on||!Au.c)return;this.on=true;for(const n of this.N)try{const r=await fetch('suoni/'+n+'.mp3');if(!r.ok)continue;const a=await r.arrayBuffer();this.b[n]=await new Promise((ok,no)=>{const p=Au.c.decodeAudioData(a,ok,no);if(p&&p.catch)p.catch(no)})}catch(e){}},
  // r = velocita' e altezza insieme: un animale grosso suona piu' lento e piu' grave
  suona(n,{p,v=1,r=1,F=1,lp=0,t=0,d=0}){const q=this.b[n],A=Au;if(!q||!A.on)return false;v*=A.k;const[a,pn]=A.pos(p,F);if(a*v<.004)return true;const c=A.c,s=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter(),o=c.currentTime+t;s.buffer=q;s.playbackRate.value=r;

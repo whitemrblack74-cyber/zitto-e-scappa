@@ -1,5 +1,9 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'3.3',d:'2 gennaio 2027',t:'I tasti sullo schermo',l:[
+  ['Te lo dice il gioco','In basso a destra vedi cosa fa ogni tasto in quel momento, con i simboli del tuo controller o le lettere della tastiera. Sul telefono cambiano i pulsanti. Si spegne dalle Impostazioni.'],
+  ['Con un amico vicino','Tocco breve di Usa: batti il cinque. Tienilo premuto: lo prendi in braccio, anche se è in piedi, o gli dai un cuore se è ferito. Poi il tasto dell’attrezzo lo lancia.'],
+  ['Controller','Triangolo (Y) ora usa l’attrezzo. Per cambiarlo: freccia destra o sinistra.']]},
  {n:'3.2',d:'2 gennaio 2027',t:'La voce del Parasaurolofo',l:[
   ['Via l’ultimo suono finto','Il Parasaurolofo ora fa un richiamo lungo e cupo, come un corno: è la sua cresta che risuona.']]},
  {n:'3.1',d:'2 gennaio 2027',t:'Chat sullo schermo',l:[
