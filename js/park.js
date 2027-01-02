@@ -51,7 +51,8 @@ function signs(){if(S.signs&&S.signs.w===S.world)return S.signs;const W=S.world,
 function signHud(){const P=S.me;let b=null,m=4.2;if(P.st==='ok'&&!S.zoom&&!S.drone.on&&toastT<0&&!S.chased)for(const q of signs()){const d=dist(q.p,P.p);if(d<m){m=d;b=q}}$('sgn').hidden=!b;if(b){const t=SIGN[b.k];put('sgt',t[1]);put('sgd',t[2])}}
 // ---- misure e regole
 const sizeOf=k=>defC[k]||(defC[k]=defOf(SP[k]).size),defC={},AQ=new Set(['koola','posto','nunda','deinosu','ittio','limno']),meat=k=>['hunt','pack','alarm'].includes(SP[k].k);
-const need=(id,bb,k=1)=>{if(SP[id].k==='fly')return'V';if(AQ.has(id))return'A';const z=sizeOf(id)*(bb?.4:1)*k;return z<=3.7?'S':z<=9.5?'M':'L'};
+// decide la specie: un esemplare grosso non chiede un recinto piu' grande dei suoi simili
+const need=(id,bb,k=1)=>{if(SP[id].k==='fly')return'V';if(AQ.has(id))return'A';const z=sizeOf(id)*(bb?.4:1)*Math.min(1,k);return z<=3.7?'S':z<=9.5?'M':'L'};
 const fits=(a,t)=>{const n=need(a.id,a.bb,a.k||1);return n===t||'SML'.includes(n)&&'SML'.includes(t)&&'SML'.indexOf(t)>'SML'.indexOf(n)};
 const inPen=i=>PD().an.filter(a=>a.pen===i);
 const roomFor=(a,q)=>{if(!PD().pens[q.i]||!fits(a,q.t))return'';const l=inPen(q.i);if(l.length>=q.cap)return'pieno';if(q.t!=='V'&&q.t!=='A'&&l.some(b=>meat(b.id)!==meat(a.id)))return'si mangerebbero';return'ok'};

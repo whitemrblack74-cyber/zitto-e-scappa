@@ -1,5 +1,7 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'3.0',d:'2 gennaio 2027',t:'Recinti più chiari',l:[
+  ['Conta la specie','Un esemplare più grosso del normale non chiede più un recinto più grande: il Deinonico sta sempre nel piccolo, l’Albertosauro sempre nel medio.']]},
  {n:'2.9',d:'2 gennaio 2027',t:'Meno notifiche',l:[
   ['Solo ritrovamenti importanti','L’avviso agli amici parte solo per un animale leggendario o speciale ★. Gli epici non avvisano più.']]},
  {n:'2.8',d:'2 gennaio 2027',t:'Il filmato',l:[
