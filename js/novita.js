@@ -1,5 +1,17 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'4.0',d:'2 gennaio 2027',t:'L’isola si sveglia',l:[
+  ['Eventi a sorpresa','Temporali che coprono i vostri passi, branchi in fuga che travolgono tutto, e qualcosa di grosso che ogni tanto sente la barca e arriva al molo.'],
+  ['Impronte','Gli animali più rari lasciano tracce leggere sul terreno. Accucciati, leggile e seguile.'],
+  ['Regali e scambi','Apri Amici, scegli un nome e premi Regala o scambia: DNA, uova e animali. Arrivano anche se l’altro non c’è.'],
+  ['Guardaroba','Alla bottega trovi tute, cappelli e zaini. Ti vedono tutti così.'],
+  ['Riepilogo sulla barca','A fine spedizione ognuno ha il suo premio. Poi si torna dritti al parco.'],
+  ['Gestisci il parco','Dalla pausa o dal menu: sposta e vendi gli animali, sistema le uova e dai un nome ai recinti senza andarci.'],
+  ['Tuffo','Salta e poi premi il tasto per accucciarti: ti tuffi in avanti e schivi. Costa fiato.'],
+  ['Scegli i tuoi tasti','Nelle impostazioni puoi cambiare ogni tasto del controller.'],
+  ['Prima persona','Nelle impostazioni puoi vedere il gioco con gli occhi dello stagista.'],
+  ['Chi dorme, dorme','Di notte gli erbivori addormentati stanno fermi, e sopra il nome vedi zZz.'],
+  ['Corsa con L3','Premi la levetta sinistra per correre, ripremi per smettere. Se la lasci, torni a camminare.']]},
  {n:'3.7',d:'2 gennaio 2027',t:'Chi sta atterrando?',l:[
   ['Volanti più rari','Ora un rettile volante atterra solo ogni 4-6 minuti: quando capita, non fartelo scappare.'],
   ['Punto di domanda','Se non lo hai mai avvistato, al posto del nome vedi un punto di domanda. Scoprilo col binocolo o prendendo il suo DNA.']]},

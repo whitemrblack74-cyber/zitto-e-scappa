@@ -29,7 +29,7 @@ const Se={no:0,segue:null,
  join(c,s,no){this.ko=no;Net.join(c);Net.tryT=performance.now()+s*1000},
  // stessa isola, nuova sessione: non si ricarica niente
  passa(c,s,no){this.rest=true;this.join(c,s,()=>{this.rest=false;no()})},
- promuovi(c){if(!S.ses||S.park||!['play','pause'].includes(S.st))return;this.rest=false;for(const b of S.beasts){b.tp=null;b.net=null;b.home=b.home||[...b.p];b.tg=b.tg||[...b.home];b.hk=S.me.hook&&S.me.hook.b===b;b.rider=null}Net.leave(1);this.no=performance.now()+20000;Net.create(c)},
+ promuovi(c){if(!S.ses||S.park||!['play','pause'].includes(S.st))return;this.rest=false;for(const b of S.beasts){b.tp=null;b.net=null;b.home=b.home||[...b.p];b.tg=b.tg||[...b.home];b.fp=b.fp||[...S.me.p];if(b.st==='tira')b.st='walk';b.hk=S.me.hook&&S.me.hook.b===b;b.rider=null}Net.leave(1);this.no=performance.now()+20000;Net.create(c)},
  // true se l'ospite e' gia' sul posto giusto
  gia(m){if(!this.rest)return false;this.rest=false;if(m.t==='park')return!!S.park&&!S.visit&&false;if(!S.ses||S.park||m.seed!==S.ses.seed||m.isl!==S.ses.isl||m.B.length!==S.beasts.length)return false;S.loot=m.L.map(l=>({k:l[0],p:[l[1],l[2],l[3]],n:l[4],y:0}));return true},
  // ---- raggiungere un amico
