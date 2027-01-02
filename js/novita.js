@@ -1,5 +1,12 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'5.0',d:'2 gennaio 2027',t:'Vivi davvero',l:[
+  ['Dinosauri rifatti','Teste, bocche, denti, lingua, occhi con le palpebre, muscoli e pelle nuovi per tutte le specie.'],
+  ['Si muovono meglio','Camminano in un modo e corrono in un altro. Respirano, sbattono gli occhi e seguono con lo sguardo.'],
+  ['Ti annusano','Quando ti cercano abbassano il muso e fiutano. Per chiamare gli altri urlano verso il cielo.'],
+  ['Cacce e lotte','Ogni tanto un carnivoro insegue un erbivoro. Se lo prende, si ferma a mangiarlo. Anche dalla carcassa puoi prendere il DNA.'],
+  ['Al pascolo','Gli erbivori si fermano a brucare, e ogni tanto due maschi si sfidano a testate.'],
+  ['Isole più belle','Colori più naturali, alberi con le foglie e un prato nuovo.']]},
  {n:'4.3',d:'2 gennaio 2027',t:'Sorprese rare',l:[
   ['Eventi più rari','Temporali, branchi in fuga e visite al molo ora capitano solo ogni tanto: in molte spedizioni non succede niente.']]},
  {n:'4.2',d:'2 gennaio 2027',t:'Mi senti?',l:[

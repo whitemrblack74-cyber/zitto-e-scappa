@@ -20,7 +20,7 @@ class Gait{constructor(f,duty,lift){this.f=f.map(q=>({o:q.o,ph:q.ph,p:[0,0,0],a:
  reset(p,yaw,H){for(const f of this.f){const q=this.home(f,p,yaw);f.p=[q[0],H(q[0],q[1]),q[1]];f.sw=-1}}
  home(f,p,yaw){const c=Math.cos(yaw),s=Math.sin(yaw);return[p[0]+c*f.o[0]+s*f.o[1],p[2]-s*f.o[0]+c*f.o[1]]}
  up(dt,p,yaw,vel,per,H,cb){let need=Math.hypot(vel[0],vel[2])>.12;if(!need)for(const f of this.f){const h=this.home(f,p,yaw);if(f.sw>=0||Math.hypot(h[0]-f.p[0],h[1]-f.p[2])>this.lift*1.1+.04)need=true}if(need)this.ph=(this.ph+dt/per)%1;
-  for(const f of this.f){const u=(f.ph+this.ph)%1,h=this.home(f,p,yaw),ox=f.p[0],oz=f.p[2];if(u>this.duty&&need){const s=(u-this.duty)/(1-this.duty);if(f.sw<0)f.a=[...f.p];f.sw=s;const k=per*(this.duty*.5+(1-s)*(1-this.duty)),x=h[0]+vel[0]*k,z=h[1]+vel[2]*k,e=s*s*(3-2*s);f.p[0]=mix(f.a[0],x,e);f.p[2]=mix(f.a[2],z,e);f.p[1]=mix(f.a[1],H(x,z),e)+Math.sin(Math.PI*Math.pow(s,.8))*this.lift}
+  for(const f of this.f){const u=(f.ph+this.ph)%1;f.u=need?u:0;const h=this.home(f,p,yaw),ox=f.p[0],oz=f.p[2];if(u>this.duty&&need){const s=(u-this.duty)/(1-this.duty);if(f.sw<0)f.a=[...f.p];f.sw=s;const k=per*(this.duty*.5+(1-s)*(1-this.duty)),x=h[0]+vel[0]*k,z=h[1]+vel[2]*k,e=s*s*(3-2*s);f.p[0]=mix(f.a[0],x,e);f.p[2]=mix(f.a[2],z,e);f.p[1]=mix(f.a[1],H(x,z),e)+Math.sin(Math.PI*Math.pow(s,.8))*this.lift}
    else{if(f.sw>=0){f.sw=-1;f.p[1]=H(f.p[0],f.p[2]);cb&&cb(f)}const d=Math.hypot(h[0]-f.p[0],h[1]-f.p[2]),m=this.lift*6+.5+Math.hypot(vel[0],vel[2])*per*.6;if(d>m){f.p[0]=mix(f.p[0],h[0],.3);f.p[2]=mix(f.p[2],h[1],.3)}f.p[1]=H(f.p[0],f.p[2])}f.v=Math.hypot(f.p[0]-ox,f.p[2]-oz)/Math.max(dt,.001)}}}
 const Def={};
 // ---- Lo stagista
