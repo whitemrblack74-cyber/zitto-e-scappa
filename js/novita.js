@@ -4,7 +4,7 @@ const PATCH=[
   ['Sei posti in laguna','Nella laguna ora stanno sei animali: uno per ogni specie di fiume e palude. Ha anche una spiaggia e l’acqua bassa, così li vedi tutti.'],
   ['Cuccioli più veri','Niente più versetti finti: i cuccioli e gli anfibi ora usano versi di animali veri, e il Compsognato gracchia.'],
   ['Niente interruzioni in missione','Se esce una patch mentre sei su un’isola, l’aggiornamento arriva solo quando torni al parco.'],
-  ['Compagnia con un link','Chi apre un tuo link, dell’invito, del parco o della stanza, scrive il nome ed entra subito nella compagnia.']]},
+  ['Compagnia con un link','Chi apre il link d’invito scrive il nome ed entra subito nella compagnia. Il link normale del gioco apre una partita nuova, senza compagnia.']]},
  {n:'2.6',d:'2 gennaio 2027',t:'Cornuti rifatti',l:[
   ['Triceratopo, Diabloceratopo e parenti','Testa grande, becco, collare vero e colorato, zampe con dita e una corsa più credibile. Rifatti tutti e nove, cuccioli compresi. Anche la voce è nuova: muggiti bassi e sbuffi, al posto del verso da gorilla.']]},
  {n:'2.4',d:'2 gennaio 2027',t:'Ognuno la sua voce',l:[
