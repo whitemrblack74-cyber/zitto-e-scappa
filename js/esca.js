@@ -17,8 +17,8 @@ Beast.prototype.bait=function(dt){if(!S.baits||!S.baits.length&&!this.bt)return 
 // alle spalle dell'animale
 const alle=(P,b)=>Math.abs(wrap(Math.atan2(P.p[0]-b.p[0],P.p[2]-b.p[2])-b.yaw))>1.75;
 // prelievo senza farsi scoprire: accucciati, e da dietro (o mentre mangia l'esca), e non ancora notati
-const zitto=(P,b)=>P.in.cr&&(alle(P,b)||b.bt&&b.st==='eat')&&b.aw<.8&&!['chase','bite','charge','warn','rage'].includes(b.st);
-function ignaro(b){b.aw=0;b.sus=0;if(b.bt)return;if(b.st==='alert'||b.st==='seek')b.set(b.s.k==='hunt'?'sniff':'walk',3)}
+const zitto=(P,b)=>b.lg>0||b.st==='dorme'&&P.in.cr||P.in.cr&&(alle(P,b)||b.bt&&b.st==='eat')&&b.aw<.8&&!['chase','bite','charge','warn','rage'].includes(b.st);
+function ignaro(b){if(b.lg>0||b.st==='dorme')return;b.aw=0;b.sus=0;if(b.bt)return;if(b.st==='alert'||b.st==='seek')b.set(b.s.k==='hunt'?'sniff':'walk',3)}
 Items.carne=()=>{const g=new Geo(),r=hex('#a8322c'),r2=hex('#c9554a'),f=hex('#f0dcc2'),o=hex('#efe6d0');g.ball([0,.13,0],.3,n=>n[1]>.55?r2:r,0,12,[1.15,.42,.8],0,n=>1+.1*Math.sin(n[0]*5+n[2]*3));g.ball([.05,.19,.02],.2,f,0,10,[1.1,.25,.35]);g.tube([[-.28,.14,0],[-.52,.17,.02]],[.05,.05],6,o);for(const s of[-1,1])g.ball([-.55,.17,s*.05],.07,o,0,7);return g};
 function meatObjs(o){for(const q of S.baits||[]){if(dist(q.p,S.eye)>130)continue;const n=Math.min(9,Math.ceil(q.n));for(let i=0;i<n;i++){const l=i<4?0:i<7?1:2,k=i<4?i/4:i<7?(i-4)/3:(i-7)/2,a=q.y+k*6.28+l,R=l===0?(n>1?.42:0):l===1?.28:.12;o.push({m:M.carne,p:[q.p[0]+Math.sin(a)*R,q.p[1]+l*.2,q.p[2]+Math.cos(a)*R],y:a*1.7,s:1.15})}}}
 function meatCards(){return MEAT.map(([n,c])=>card(n>1?'Cassa di carne, '+n+' pezzi':'Esca di carne',n>1?'per i bestioni: un Tirannosauro la finisce in 24 secondi':'un Velociraptor ci mette 13 secondi, un Tirannosauro 2',eur(c),'ne hai '+Save.meat,Save.eur<c||Save.meat+n>MMAX,()=>{Save.eur-=c;Save.meat+=n;store();Au.init();Au.pick();shop()}))}
