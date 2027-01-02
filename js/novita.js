@@ -1,5 +1,10 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'2.1',d:'2 gennaio 2027',t:'Segnali e schede',l:[
+  ['Segnali con il binocolo','Premi Usa mentre guardi. Su un animale il segnale dura 10 secondi e lo segue. Su un punto qualsiasi resta lì finché non ne metti un altro. Si vede anche sulla mappa. Sul telefono la scheda dell’animale non copre più la lente.'],
+  ['Cosa stai incubando','Prima di mettere il DNA in incubatrice vedi la foto, se è carnivoro o erbivoro, che recinto gli serve, quanta fama ti dà e se hai posto.'],
+  ['Bottega con le immagini','Ogni attrezzo ha il suo disegno.'],
+  ['Le fughe sono per tutti','Ogni mezz’ora passata nel parco qualcuno prova a scappare. Non si può più spegnere.']]},
  {n:'2.0',d:'2 gennaio 2027',t:'Insieme, senza stanze',l:[
   ['Gioca con gli amici','Niente più stanze da creare. Alla barca vedi dove sono i tuoi amici: scegli il loro nome e li raggiungi, sull’isola o nel loro parco. A loro arriva un avviso.'],
   ['La barca si chiama','Arriva in 18 secondi, aspetta 10 secondi e riparte. Chi sale torna a casa, gli altri restano sull’isola e possono richiamarla.'],
