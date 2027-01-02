@@ -1,5 +1,8 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'2.2',d:'2 gennaio 2027',t:'Aggiornamenti automatici',l:[
+  ['Le novità escono sempre','Alla prima apertura dopo una patch il messaggio esce a tutti, anche a chi ha appena iniziato.'],
+  ['Si aggiorna da solo','Se il gioco è rimasto aperto e nel frattempo esce una patch, te lo dice e si aggiorna con un tocco. Il parco resta salvato.']]},
  {n:'2.1',d:'2 gennaio 2027',t:'Segnali e schede',l:[
   ['Segnali con il binocolo','Premi Usa mentre guardi. Su un animale il segnale dura 10 secondi e lo segue. Su un punto qualsiasi resta lì finché non ne metti un altro. Si vede anche sulla mappa. Sul telefono la scheda dell’animale non copre più la lente.'],
   ['Cosa stai incubando','Prima di mettere il DNA in incubatrice vedi la foto, se è carnivoro o erbivoro, che recinto gli serve, quanta fama ti dà e se hai posto.'],
@@ -17,6 +20,14 @@ const PATCH=[
   ['Vibrazione','I passi dei giganti si sentono nel controller, e sui telefoni Android.']]},
  {n:'1.5',d:'1 gennaio 2027',t:'Carne, notte e inventario',l:[
   ['Esche di carne','Tengono occupati i carnivori: più sono grossi, più ne serve.'],['Inventario','Uova e DNA con la foto, e da lì li vendi. Si vendono anche i dinosauri del parco.'],['Notte buia','La torcia adesso serve.'],['L’isola che respira','Si apre con cinque stelle.']]}];
-function novita(tutte){const b=$('novl'),P=tutte?PATCH:PATCH.slice(0,1);$('novt').textContent=tutte?'Tutte le novità':'Patch '+PATCH[0].n+': '+PATCH[0].t;b.replaceChildren(...P.flatMap(p=>[...(tutte?[el('h3','','Patch '+p.n+': '+p.t),el('p','lat',p.d)]:[]),(()=>{const u=el('ul');u.append(...p.l.map(([a,c])=>{const i=el('li');i.append(el('b','',a),c);return i}));return u})()]));show('nov',1);b.scrollTop=0;if(GP.on)$('novx').focus()}
-function novitaPrima(){$('nvb').textContent='Novità '+PATCH[0].n;if(Save.patch===PATCH[0].n)return;if(Save.exp<2&&!Object.keys(Save.dex).length&&!Save.pk.an.length){Save.patch=PATCH[0].n;store();return}novita()}
-function novitaInit(){$('novx').onclick=()=>{show('nov',0);Save.patch=PATCH[0].n;store();Au.init();Au.ui()};$('nvb').onclick=()=>{Au.init();Au.ui();novita(true)}}
+function novita(tutte){const b=$('novl'),i=PATCH.findIndex(p=>p.n===Save.patch),P=tutte?PATCH:PATCH.slice(0,clamp(i,2,4)),piu=P.length>1;$('novt').textContent=tutte?'Tutte le novità':'Cosa c’è di nuovo';b.replaceChildren(...P.flatMap(p=>[...(piu?[el('h3','','Patch '+p.n+': '+p.t),el('p','lat',p.d)]:[]),(()=>{const u=el('ul');u.append(...p.l.map(([a,c])=>{const i=el('li');i.append(el('b','',a),c);return i}));return u})()]));show('nov',1);b.scrollTop=0;if(GP.on)$('novx').focus()}
+let novPoi=null;
+function novitaPrima(poi){$('nvb').textContent='Novità '+PATCH[0].n;if(Save.patch===PATCH[0].n)return false;novPoi=poi||null;novita();return true}
+function novitaInit(){$('novx').onclick=()=>{if(nuovaV){aggiorna();return}show('nov',0);Save.patch=PATCH[0].n;store();Au.init();Au.ui();const f=novPoi;novPoi=null;if(f)f()};{const g=$('pk').onclick;$('pk').onclick=e=>{if(!novitaPrima(()=>g(e)))g(e)}}$('nvb').onclick=()=>{Au.init();Au.ui();novita(true)}}
+
+// ---- il gioco rimasto aperto si accorge da solo che e' uscita una versione nuova
+const MIAV=+(/v=(\d+)/.exec((document.querySelector('script[src*="novita.js"]')||{}).src)||[])[1]||0;let nuovaV=0,avvV=0;
+function aggiorna(){store();const u=new URL(location.href);u.searchParams.set('a',nuovaV);location.replace(u)}
+async function cercaV(){if(!MIAV||document.hidden)return;try{if(!nuovaV){const r=await fetch('versione.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=parseInt(await r.text(),10);if(!(n>MIAV))return;if(new URL(location.href).searchParams.get('a')===String(n))return;nuovaV=n}
+ if(S.st==='title'){aggiorna();return}if(S.park&&S.st==='play'&&!S.esc&&!Net.G.size||S.st==='pause'){$('novt').textContent='È uscita una patch nuova';$('novl').replaceChildren(el('p','','Il tuo parco è salvato. Premi e si aggiorna in pochi secondi.'));$('novx').textContent='Aggiorna ora';show('nov',1);if(S.st==='play')S.st='pause'}else if(S.st==='play'&&avvV<performance.now()){avvV=performance.now()+600000;toast('È uscita una patch: torna al parco per aggiornare.')}}catch(e){}}
+setInterval(cercaV,90000);document.addEventListener('visibilitychange',()=>setTimeout(cercaV,1200));setTimeout(cercaV,15000);
