@@ -1,5 +1,9 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'2.3',d:'2 gennaio 2027',t:'Il parco ti segue',l:[
+  ['Un salvataggio per tutti i dispositivi','Dal menu premi Salvataggio, scegli un nome e un codice segreto. Mettili una volta anche sull’altro dispositivo: da lì in poi giochi sul telefono, spegni, e sul computer ritrovi tutto.'],
+  ['Niente parchi persi','Il gioco salva online da solo. Se hai giocato su due dispositivi insieme, ti chiede quale parco tenere.'],
+  ['Versi veri','I predatori, i colli lunghi, quelli con le corna e i raptor ora hanno versi registrati. Ogni specie suona più grave o più acuta secondo la sua taglia.']]},
  {n:'2.2',d:'2 gennaio 2027',t:'Aggiornamenti automatici',l:[
   ['Le novità escono sempre','Alla prima apertura dopo una patch il messaggio esce a tutti, anche a chi ha appena iniziato.'],
   ['Si aggiorna da solo','Se il gioco è rimasto aperto e nel frattempo esce una patch, te lo dice e si aggiorna con un tocco. Il parco resta salvato.']]},
