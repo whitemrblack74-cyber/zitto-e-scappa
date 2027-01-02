@@ -1,11 +1,11 @@
 // La vita tra dinosauri: i carnivori cacciano, si lotta, e dove c'e' una carcassa si mangia. Decide chi ospita, gli altri vedono gli stati.
 STS.push('agguato','caccia','lotta','morto');
-const pesoG=b=>(b.s.k==='pack'&&b.g?b.g.filter(q=>!q.mo&&!q.bb).length:1)*kgOf(b.id,b.bb,b.k||1),libero_=b=>!b.mo&&!b.ca&&!b.lt&&!b.hk&&!b.rider&&!b.bt&&!(b.lg>0)&&!b.tir&&!b.hide_,piano=(a,b)=>Math.hypot(a[0]-b[0],a[2]-b[2]);
+const pesoG=b=>(b.s.k==='pack'&&b.g?b.g.filter(q=>!q.mo&&!q.bb).length:1)*kgOf(b.id,b.bb,b.k||1),libero_=b=>!b.mamma&&!b.mo&&!b.ca&&!b.lt&&!b.hk&&!b.rider&&!b.bt&&!(b.lg>0)&&!b.tir&&!b.hide_,piano=(a,b)=>Math.hypot(a[0]-b[0],a[2]-b[2]);
 const Ca={
- tick(dt){if(S.park||S.isl.fin){return}if(S.caW!==S.world){S.caW=S.world;S.caT=rnd(50,120)}
+ tick(dt){if(S.park||S.isl.fin){return}if(S.caW!==S.world){S.caW=S.world;S.caT=rnd(300,900)}
   // a chi guarda: la prima volta si spiega
   if(S.st==='play'&&!S.said.cac&&toastT<0){const b=S.beasts.find(b=>b.st==='caccia'&&dist(b.p,S.me.p)<65);if(b){S.said.cac=1;toast('Stanno cacciando, e non sei tu la preda. Goditi lo spettacolo da lontano.')}}
-  if(S.st!=='play'||Net.on&&!Net.host)return;S.caT-=dt;if(S.caT<=0)S.caT=(Math.random()<.24&&this.giostra()||this.avvia())?rnd(110,230):rnd(14,28);
+  if(S.st!=='play'||Net.on&&!Net.host)return;S.caT-=dt;if(S.caT<=0)S.caT=(Math.random()<.5&&this.giostra()||this.avvia())?rnd(900,1500):rnd(14,28);
   // due carnivori diversi sulla stessa carcassa: si litiga
   S.ccT=(S.ccT||0)-dt;if(S.ccT<0){S.ccT=1;for(const q of S.baits){if(!q.c)continue;const M=S.beasts.filter(b=>b.bt===q&&piano(b.p,q.p)<b.def.front*1.5+6&&!b.lt);for(const a of M)for(const b of M)if(a!==b&&a.id!==b.id&&a.g!==b.g&&!(a.lc>S.t)&&!(b.lc>S.t)&&!a.lt&&!b.lt)this.lotta(a,b,'fuga',pesoG(a)*rnd(.6,1.4)>pesoG(b)*rnd(.6,1.4)?a:b)}}},
  vicini(){return[S.me,...Net.G.values()].filter(p=>!['aboard','fuori'].includes(p.st))},
@@ -20,7 +20,7 @@ const Ca={
   return false},
  manda(c,p){const G=(c.s.k==='pack'&&c.g?c.g:[c]).filter(q=>!q.bb&&libero_(q)),r=kgOf(p.id,0,p.k)/pesoG(c),ok=Math.random()<(r>1.2?.5:.72);G.forEach((q,i)=>{q.ca={p,capo:c,f:0,t:0,i,ok,r};q.aw=0;q.sus=0})},
  // maschi che si misurano a testate: nessuno si fa male
- giostra(){const A=this.vicini(),L=S.beasts.filter(b=>(b.s.k==='charge'||b.id==='pachy')&&!b.bb&&libero_(b)&&['eat','walk','look'].includes(b.st)&&A.some(p=>piano(p.p,b.p)<95&&piano(p.p,b.p)>12));for(const a of L)for(const b of L)if(a!==b&&a.id===b.id&&piano(a.p,b.p)<22){this.lotta(a,b,'pari',a);return true}return false},
+ giostra(){const A=this.vicini(),L=S.beasts.filter(b=>(['charge','tail','claw'].includes(b.ck)||b.id==='pachy')&&!b.bb&&libero_(b)&&['eat','walk','look'].includes(b.st)&&A.some(p=>piano(p.p,b.p)<95&&piano(p.p,b.p)>12));for(const a of L)for(const b of L)if(a!==b&&a.id===b.id&&piano(a.p,b.p)<22){this.lotta(a,b,'pari',a);return true}return false},
  lotta(a,b,fine,vince){const L={a,b,t:0,T:fine==='pari'?rnd(7,10):rnd(8,13),nx:1.3,at:null,ak:0,fine,vince,gi:Math.random()<.5?1:-1};for(const q of[a,b]){q.lt=L;q.ca=null;q.bt=null;q.rec=0;q.aw=0;q.sus=0;q.st='lotta';q.hitd=false}Au.voice(a,1);setTimeout(()=>b.lt&&Au.voice(b,1),700);return L},
  // ---- la caccia, passo per passo
  cacciaUp(b,dt){const C=b.ca,P=S.me;C.t+=dt;b.cool=Math.max(0,(b.cool||0)-dt);

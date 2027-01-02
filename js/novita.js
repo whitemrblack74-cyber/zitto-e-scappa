@@ -1,5 +1,10 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'6.0',d:'2 gennaio 2027',t:'A caccia di uova',l:[
+  ['Aggiunte nuove attività','I nidi degli epici, le uova da portare a casa e tre percorsi su ogni isola. Trovi tutto nel Manuale: segui i punti esclamativi.'],
+  ['Attrezzature più utili','Jeep, drone e carne hanno compiti nuovi, e quando lanci qualcosa vedi dove cade.'],
+  ['Più difficile','I carnivori ti fiutano da vicino. Se ti prendono in bocca puoi liberarti.'],
+  ['Sistemato','Cacce tra dinosauri molto più rare. Chi viene lanciato contro una parete non ci sale più sopra.']]},
  {n:'5.0',d:'2 gennaio 2027',t:'Vivi davvero',l:[
   ['Dinosauri rifatti','Teste, bocche, denti, lingua, occhi con le palpebre, muscoli e pelle nuovi per tutte le specie.'],
   ['Si muovono meglio','Camminano in un modo e corrono in un altro. Respirano, sbattono gli occhi e seguono con lo sguardo.'],
@@ -90,7 +95,7 @@ const PATCH=[
   ['Vibrazione','I passi dei giganti si sentono nel controller, e sui telefoni Android.']]},
  {n:'1.5',d:'1 gennaio 2027',t:'Carne, notte e inventario',l:[
   ['Esche di carne','Tengono occupati i carnivori: più sono grossi, più ne serve.'],['Inventario','Uova e DNA con la foto, e da lì li vendi. Si vendono anche i dinosauri del parco.'],['Notte buia','La torcia adesso serve.'],['L’isola che respira','Si apre con cinque stelle.']]}];
-function novita(tutte){const b=$('novl'),i=PATCH.findIndex(p=>p.n===Save.patch),P=tutte?PATCH:PATCH.slice(0,clamp(i,2,4)),piu=P.length>1;$('novt').textContent=tutte?'Tutte le novità':'Cosa c’è di nuovo';b.replaceChildren(...P.flatMap(p=>[...(piu?[el('h3','','Patch '+p.n+': '+p.t),el('p','lat',p.d)]:[]),(()=>{const u=el('ul');u.append(...p.l.map(([a,c])=>{const i=el('li');i.append(el('b','',a),c);return i}));return u})()]));show('nov',1);b.scrollTop=0;if(GP.on)$('novx').focus()}
+function novita(tutte){const b=$('novl'),i=PATCH.findIndex(p=>p.n===Save.patch),P=tutte?PATCH:PATCH.slice(0,clamp(i,2,4)),piu=P.length>1;$('novt').textContent=tutte?'Tutte le novità':'Cosa c’è di nuovo';b.replaceChildren(...P.flatMap(p=>[...(piu?[el('h3','','Patch '+p.n+': '+p.t),el('p','lat',p.d)]:[]),(()=>{const u=el('ul');u.append(...p.l.map(([a,c])=>{const i=el('li');i.append(el('b','',a),c);return i}));return u})()]));show('nov',1);b.scrollTop=0;$('novm').hidden=!Mn.nuove();Mn.bolli();if(GP.on)$('novx').focus()}
 let novPoi=null;
 function novitaPrima(poi){$('nvb').textContent='Novità '+PATCH[0].n;if(Save.patch===PATCH[0].n)return false;novPoi=poi||null;novita();return true}
 function novitaInit(){$('novx').onclick=()=>{if(nuovaV){aggiorna();return}show('nov',0);Save.patch=PATCH[0].n;store();Au.init();Au.ui();const f=novPoi;novPoi=null;if(f)f()};{const g=$('pk').onclick;$('pk').onclick=e=>{if(!novitaPrima(()=>g(e)))g(e)}}$('nvb').onclick=()=>{Au.init();Au.ui();novita(true)}}
@@ -101,5 +106,5 @@ const MIAV=+(/v=(\d+)/.exec((document.querySelector('script[src*="novita.js"]')|
 const sulCampo=()=>!S.park&&S.ii>=0&&['play','pause','load'].includes(S.st);
 function aggiorna(){store();const u=new URL(location.href);u.searchParams.set('a',nuovaV);location.replace(u)}
 async function cercaV(){if(!MIAV||document.hidden)return;try{if(!nuovaV){const r=await fetch('versione.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=parseInt(await r.text(),10);if(!(n>MIAV))return;if(new URL(location.href).searchParams.get('a')===String(n))return;nuovaV=n}
- if(S.st==='title'){aggiorna();return}if(sulCampo()||S.esc||!S.park||!['play','pause'].includes(S.st)||!$('nov').classList.contains('off'))return;if(S.st==='play'){S.st='pause';document.exitPointerLock&&document.exitPointerLock()}$('novt').textContent='È uscita una patch nuova';$('novl').replaceChildren(el('p','','Il tuo parco è salvato. Premi e si aggiorna in pochi secondi.'));$('novx').textContent='Aggiorna ora';show('nov',1)}catch(e){}}
+ if(S.st==='title'){aggiorna();return}if(sulCampo()||S.esc||!S.park||!['play','pause'].includes(S.st)||!$('nov').classList.contains('off'))return;if(S.st==='play'){S.st='pause';document.exitPointerLock&&document.exitPointerLock()}$('novt').textContent='È uscita una patch nuova';$('novl').replaceChildren(el('p','','Il tuo parco è salvato. Premi e si aggiorna in pochi secondi.'));$('novm').hidden=true;$('novx').textContent='Aggiorna ora';show('nov',1)}catch(e){}}
 setInterval(cercaV,90000);setInterval(()=>{if(nuovaV)cercaV()},3000);document.addEventListener('visibilitychange',()=>setTimeout(cercaV,1200));setTimeout(cercaV,15000);

@@ -25,7 +25,7 @@ void main(){vec3 p=aP,n=aN;vC=aC;vO=aP;
 #endif
  vP=p;vN=n;gl_Position=uVP*vec4(p,1.);vS=(uSM*vec4(p+normalize(n)*.06,1.)).xyz*.5+.5;}`;
 const FS=`in vec3 vP,vN;in vec4 vC;in vec3 vS;in vec3 vO;out vec4 o;${GL_COM}
-uniform highp sampler2DShadow uSh;uniform float uShOn,uFlash,uGS,uSpec,uSkin,uWet;uniform vec3 uZen,uLampD[4];uniform vec4 uLamp[4];uniform highp sampler2DArray uTex;uniform float uTexOn,uLay,uSoft;vec2 tpl(vec3 p,vec3 a){return a.y>a.x&&a.y>a.z?p.xz:a.x>a.z?p.zy:p.xy;}vec3 bmp(vec3 n,vec3 a,vec2 t){return a.y>a.x&&a.y>a.z?vec3(t.x,0.,t.y):a.x>a.z?vec3(0.,t.y,t.x):vec3(t.x,t.y,0.);}uniform vec4 uRing[6],uBlob[12];
+uniform highp sampler2DShadow uSh;uniform float uShOn,uCic,uFlash,uGS,uSpec,uSkin,uWet;uniform vec3 uZen,uLampD[4];uniform vec4 uLamp[4];uniform highp sampler2DArray uTex;uniform float uTexOn,uLay,uSoft;vec2 tpl(vec3 p,vec3 a){return a.y>a.x&&a.y>a.z?p.xz:a.x>a.z?p.zy:p.xy;}vec3 bmp(vec3 n,vec3 a,vec2 t){return a.y>a.x&&a.y>a.z?vec3(t.x,0.,t.y):a.x>a.z?vec3(0.,t.y,t.x):vec3(t.x,t.y,0.);}uniform vec4 uRing[6],uBlob[12];
 float shade(){if(uShOn<.5)return 1.;vec2 e=abs(vS.xy-.5);if(max(e.x,e.y)>.49||vS.z>1.)return 1.;float s=texture(uSh,vS);
 #ifdef SOFT
  s=(s+texture(uSh,vS+vec3(.0008,.0004,0))+texture(uSh,vS+vec3(-.0005,.0008,0))+texture(uSh,vS+vec3(-.0007,-.0006,0))+texture(uSh,vS+vec3(.0005,-.0008,0)))*.2;
@@ -33,7 +33,7 @@ float shade(){if(uShOn<.5)return 1.;vec2 e=abs(vS.xy-.5);if(max(e.x,e.y)>.49||vS
  return mix(s,1.,smoothstep(.4,.49,max(e.x,e.y)));}
 void main(){
 #ifdef INST
- {float d=distance(vP,uCam),f=vC.a>.05?5.5:3.2;if(d<f&&h21(floor(gl_FragCoord.xy))>(d-f*.45)/(f*.5))discard;}
+ {float d=distance(vP,uCam),f=vC.a<-.5?0.:vC.a>.05?5.5:3.2;if(d<f&&h21(floor(gl_FragCoord.xy))>(d-f*.45)/(f*.5))discard;}
 #endif
  vec3 n=normalize(vN),c=vC.rgb,v=normalize(uCam-vP);
 #ifdef INST
@@ -70,10 +70,13 @@ if(uTexOn>0.){float k=uTexOn*(1.-smoothstep(28.,95.,distance(vP,uCam)));if(k>.01
  if(uSkin>0.){vec2 q=vO.zy*uSkin+vec2(vO.x*uSkin*.7,0.);float k=ns(q)*.6+ns(q*2.3)*.4;c*=.82+.36*k;}
  if(uSpec>.5){vec3 g=.5+.5*cos(6.283*(vec3(0.,.33,.67)+dot(n,v)*1.1+vO.z*.25/max(.1,1.)+uT*.12));c=mix(c,mix(vec3(1.,.42,.03),g*g,.4),.7)*.85;}
 #endif
+ #ifdef SKIN
+ if(uCic>.5&&vC.a<-.005&&vO.x>0.){float s=(vO.z*.9+vO.y*1.5)*uSkin*.62+.12*sin(vO.y*uSkin*5.),q=abs(fract(s)-.5),m=smoothstep(.085,.045,q)*step(.34,fract(s*.3334+.1))*smoothstep(-.25,.05,vN.y);c=mix(c,vec3(.78,.3,.26)*(.75+.5*ns(vO.zy*uSkin*6.)),m*.9);c*=1.-.5*smoothstep(.13,.09,q)*(1.-m);}
+ #endif
  vec3 hemi=mix(uGnd,uSky,n.y*.5+.5);
  vec3 L=c*(hemi+uSunC*df*sh);
 #ifdef INST
- L+=c*uSunC*vC.a*.34*pow(max(dot(-v,uSun),0.),3.)*sh;
+ L+=c*uSunC*max(vC.a,0.)*.34*pow(max(dot(-v,uSun),0.),3.)*sh;
 #else
  float rim=pow(1.-max(dot(n,v),0.),3.);L+=(uSky*.5+uSunC*.25*sh)*rim*.42*
 #ifdef TERR
@@ -171,7 +174,7 @@ class Gfx{constructor(cv){this.cv=cv;const g=this.g=cv.getContext('webgl2',{anti
  inst(u,S,sh){const g=this.g,f=S.at,q=this.tier>=2?1:this.tier===1?.8:.6;if(u.uPush)g.uniform4f(u.uPush,f[0],f[1],f[2],0);for(const k in S.world.sets){const s=S.world.sets[k];if(sh&&!s.sh)continue;const far=sh?(this.tier>2?56:40):s.far*(this.tier>2?(s.small?1.6:1.25):1)*(s.small?q:this.tier>=2?1:this.tier===1?.85:.66);if(u.uSway)g.uniform1f(u.uSway,s.sway);if(u.uLay)g.uniform1f(u.uLay,/^(rock|basalt)/.test(k)?2:3);if(s.two||1)g.disable(g.CULL_FACE);const lod=sh?(this.tier>2?30:20):this.tier>2?75:this.tier>=2?42:this.tier===1?32:22;const cs=32,ox=sh?f[0]:S.eye[0],oz=sh?f[2]:S.eye[2],nr=Math.ceil((far+20)/cs),ci=Math.floor(ox/cs)+500,cj=Math.floor(oz/cs)+500,LS=[[],[],[]];for(let i=-nr;i<=nr;i++)for(let j=-nr;j<=nr;j++){const c=s.grid.get((ci+i)*2000+cj+j);if(!c)continue;const dx=c.x-ox,dz=c.z-oz,d=Math.hypot(dx,dz);if(d>far+18)continue;if(!sh&&d>32&&dx*S.fw[0]+dz*S.fw[2]<d*S.cosf-28)continue;LS[s.m2&&d>lod?(s.m3&&!sh&&d>lod*1.9?2:1):0].push(c)}for(let li=0;li<3;li++){const mm=[s.m,s.m2,s.m3][li];if(!LS[li].length)continue;g.bindVertexArray(mm.va);g.bindBuffer(g.ARRAY_BUFFER,s.buf);g.enableVertexAttribArray(3);g.enableVertexAttribArray(4);g.vertexAttribDivisor(3,1);g.vertexAttribDivisor(4,1);
    for(const c of LS[li]){g.vertexAttribPointer(3,4,g.FLOAT,false,24,c.o*24);g.vertexAttribPointer(4,2,g.FLOAT,false,24,c.o*24+16);g.drawElementsInstanced(g.TRIANGLES,mm.n,g.UNSIGNED_INT,0,c.n);this.tris+=mm.n/3*c.n}}}g.enable(g.CULL_FACE)}
  props(u,S){const g=this.g;if(u.uSway)g.uniform1f(u.uSway,0);if(u.uLay)g.uniform1f(u.uLay,-1);const by=new Map();for(const o of S.objs){if(!by.has(o.m))by.set(o.m,[]);by.get(o.m).push(o)}for(const[m,l]of by){g.bindVertexArray(m.va);const d=new Float32Array(Math.min(64,l.length)*6);l.slice(0,64).forEach((o,i)=>d.set([...o.p,o.s||1,o.y||0,o.c||1],i*6));g.bindBuffer(g.ARRAY_BUFFER,this.dyn);g.bufferSubData(g.ARRAY_BUFFER,0,d);g.enableVertexAttribArray(3);g.enableVertexAttribArray(4);g.vertexAttribPointer(3,4,g.FLOAT,false,24,0);g.vertexAttribPointer(4,2,g.FLOAT,false,24,16);g.vertexAttribDivisor(3,1);g.vertexAttribDivisor(4,1);g.disable(g.CULL_FACE);g.drawElementsInstanced(g.TRIANGLES,m.n,g.UNSIGNED_INT,0,d.length/6);g.enable(g.CULL_FACE)}}
- skins(u,S,sh){const g=this.g;for(const r of S.rigs){const ME=r.mod?r.mod.m:r.mesh,LO=r.mod?r.mod.l:r.lod;if(r.hide||!r.ready||!ME)continue;const d=dist(r.P[0],S.eye),z=r.size||2;if(sh?dist(r.P[0],S.at)>34+z*1.5:(d>(r.far||Math.min(240,70+z*22))||(d>12+z&&dot(sub(r.P[0],S.eye),S.fw)<-z)))continue;const m=LO&&(sh||d>(this.tier>=2?8:5)+z*(this.tier>=2?2.4:1.5))?LO:ME;g.uniform4fv(u.uB,r.mat);if(u.uFlash){g.uniform1f(u.uFlash,r.flash||0);g.uniform1f(u.uSpec,r.spec?1:0);g.uniform1f(u.uSkin,r.skin||0)}g.bindVertexArray(m.va);g.drawElements(g.TRIANGLES,m.n,g.UNSIGNED_INT,0);this.tris+=m.n/3}}
+ skins(u,S,sh){const g=this.g;for(const r of S.rigs){const ME=r.mod?r.mod.m:r.mesh,LO=r.mod?r.mod.l:r.lod;if(r.hide||!r.ready||!ME)continue;const d=dist(r.P[0],S.eye),z=r.size||2;if(sh?dist(r.P[0],S.at)>34+z*1.5:(d>(r.far||Math.min(240,70+z*22))||(d>12+z&&dot(sub(r.P[0],S.eye),S.fw)<-z)))continue;const m=LO&&(sh||d>(this.tier>=2?8:5)+z*(this.tier>=2?2.4:1.5))?LO:ME;g.uniform4fv(u.uB,r.mat);if(u.uFlash){g.uniform1f(u.uFlash,r.flash||0);g.uniform1f(u.uSpec,r.spec?1:0);if(u.uCic)g.uniform1f(u.uCic,r.cic||0);g.uniform1f(u.uSkin,r.skin||0)}g.bindVertexArray(m.va);g.drawElements(g.TRIANGLES,m.n,g.UNSIGNED_INT,0);this.tris+=m.n/3}}
  frame(S){const g=this.g;this.size();const X=this.fx,post=X.blo||X.rag||X.mot||X.rif||X.ao||X.rt||X.dof||X.ca||X.fla||X.aa;if(post)this.targets();const out=post?this.ms:null;this.tris=0;this.sun=nrm(S.pal.sun);g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);g.enable(g.CULL_FACE);g.disable(g.BLEND);g.depthMask(true);
   g.activeTexture(g.TEXTURE0);this.shadow(this.tier>2?Math.min(3072,g.getParameter(g.MAX_TEXTURE_SIZE)):1536);const R=this.tier>2?46:34,c=[S.at[0]+S.fw[0]*14,S.at[1],S.at[2]+S.fw[2]*14],px=R*2/this.shN;const sv=M4.look(mad(c,this.sun,70),c);{const o=sv;o[12]=Math.round(o[12]/px)*px;o[13]=Math.round(o[13]/px)*px}this.sm=M4.mul(M4.ortho(R,1,140),sv);
   if(this.tier>0){g.bindFramebuffer(g.FRAMEBUFFER,this.shF);g.viewport(0,0,this.shN,this.shN);g.clear(g.DEPTH_BUFFER_BIT);g.enable(g.POLYGON_OFFSET_FILL);g.polygonOffset(1.6,3);let u=this.use('SINST',S,this.sm);this.inst(u,S,true);this.props(u,S);u=this.use('SSKIN',S,this.sm);this.skins(u,S,true);g.disable(g.POLYGON_OFFSET_FILL)}g.bindFramebuffer(g.FRAMEBUFFER,out);

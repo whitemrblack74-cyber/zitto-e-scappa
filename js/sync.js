@@ -1,6 +1,6 @@
 // Il salvataggio segue il giocatore: nome e codice segreto una volta per dispositivo, poi va da solo.
 // Dal nome e dal codice nasce un indirizzo impossibile da indovinare: solo chi li conosce lo trova.
-const Sy={K:'zes-sync',M:null,busy:false,conf:null,stop:false,LOC:['gfx','vol','vE','vA','vM','vert','patch'],
+const Sy={K:'zes-sync',M:null,busy:false,conf:null,stop:false,LOC:['gfx','vol','vE','vA','vM','vert','patch','app','appT','appR'],
  init(){try{this.M=JSON.parse(localStorage.getItem(this.K))}catch(e){}if(this.M&&!/^[a-f0-9]{40}$/.test(this.M.id))this.M=null},
  tieni(){try{this.M?localStorage.setItem(this.K,JSON.stringify(this.M)):localStorage.removeItem(this.K)}catch(e){}},
  dati(){const o={...Save};for(const k of this.LOC)delete o[k];return o},
