@@ -1,5 +1,7 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'2.5',d:'2 gennaio 2027',t:'Cornuti rifatti',l:[
+  ['Triceratopo, Diabloceratopo e parenti','Testa grande, becco, collare vero e colorato, zampe con dita e una corsa più credibile. Rifatti tutti e nove, cuccioli compresi.']]},
  {n:'2.4',d:'2 gennaio 2027',t:'Ognuno la sua voce',l:[
   ['Versi veri per tutti','Dopo i predatori tocca agli altri: volanti, becchi d’anatra, piccoletti, anfibi e cuccioli. Anche quelli con le corna e i corazzati hanno versi nuovi.']]},
  {n:'2.3',d:'2 gennaio 2027',t:'Il parco ti segue',l:[
