@@ -1,5 +1,10 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'4.2',d:'2 gennaio 2027',t:'Mi senti?',l:[
+  ['Microfono più sensibile','Prima una voce normale non veniva quasi sentita. Ora sì, e mentre parli in gioco vedi Stai parlando.'],
+  ['Chi dorme si sveglia','Se alzi la voce o corri vicino a un animale che dorme, lo svegli. Finché dorme resta immobile.'],
+  ['Impostazioni in gioco','C’è il tasto accanto a Pausa.'],
+  ['Prova il microfono','Nelle impostazioni: parli 5 secondi, si regola sulla tua voce e ti riascolti. Da lì puoi anche cambiare microfono.']]},
  {n:'4.1',d:'2 gennaio 2027',t:'Parla piano',l:[
   ['Chat vocale','Si accende dalle impostazioni e vale per la tua compagnia. Vicini vi sentite a voce, lontani sulla stessa isola si accende da sola la radiolina. In posti diversi vi sentite normalmente.'],
   ['I dinosauri ti sentono','Se parli forte li attiri, ma solo quelli della tua isola. Nelle impostazioni c’è la barra per provare la voce.'],

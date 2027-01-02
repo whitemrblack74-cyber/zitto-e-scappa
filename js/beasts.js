@@ -77,7 +77,7 @@ class Grazer extends Beast{constructor(...a){super(...a);this.gz=this.s.gz||.6;t
   const rg=K==='charge'?8+H*2.2:K==='claw'?9:K==='tail'?4+H*1.6:7+H;const e=calm&&!this.hk?this.see(P,rg*(K==='herd'?1.5:1)):0;this.aw=clamp(this.aw+(e?e*dt*(P.in.cr?.45:1.25):-dt*.3),0,1.2);
   if(calm&&this.aw>=1&&S.st==='play'){if(this.bb)this.cry();else if(K==='herd')this.bolt(P.p);else if(K!=='giant'&&this.cool<0&&free)this.warn(P)}
   let want=0,tn=1.9/Math.max(.9,this.q),hx=0,hyw=0,jaw=0,tail=0,lift=0,pt=0,cr=0,arm=0,rl=0,tu=0;const to=this.tg?Math.hypot(this.tg[0]-this.p[0],this.tg[2]-this.p[2]):0;
-  if(this.mum&&calm){const m=this.mum;this.tg=add(m.p,M3.v(M3.y(m.yaw),[m.s.W+1.2+H,0,-.5]));if(to>3+m.s.W)this.st='walk'}
+  if(this.mum&&calm){const m=this.mum;this.tg=add(m.p,M3.v(M3.y(m.yaw),[m.s.W+1.2+H,0,-.5]));if(to>3+m.s.W)this.st='walk';else if(m.st==='dorme'&&this.st==='walk')this.set('walk',5)}
   if(this.st==='eat'){hx=this.gz+.07*Math.sin(S.t*.9+this.seed);hyw=.25*Math.sin(S.t*.4+this.seed);jaw=.2+.2*Math.sin(S.t*6);if(this.tm<0){const L=this.g&&this.g[0]!==this?this.g[0]:null;this.tg=L?this.roam(2,6+H*2,L.p):this.roam(4,K==='giant'?24:16);this.set('walk',20)}}
   else if(this.st==='walk'){want=this.vc*(this.mum&&to>6?2.2:1);if(to<1.5+H*.5||this.tm<0||this.stuck)this.set('eat',rnd(5,12))}
   else if(this.st==='look'){hx=-.25;hyw=.8*Math.sin(S.t*1.6);if(this.tm<0)this.set('eat',4)}
