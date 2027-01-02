@@ -1,5 +1,5 @@
 // Versi registrati, tutti liberi da diritti (CC0), da OpenGameArt: "T-Rex calls", "Bear Growls"
-// "Camel Groan", "Vulture Imitation" e "Peacock Chirp" di AntumDeluge, "Donkey Bray" di StarNinjas.
+// "Camel Groan", "Vulture Imitation" e "Peacock Chirp" di AntumDeluge.
 // Si caricano in sottofondo; finche' non ci sono, o se la rete manca, restano quelli sintetizzati.
 const Campioni={N:['sbuffo1','sbuffo2','basso1','basso2','verso1','verso2','verso3','ruggito1','ruggito2','orso1','orso2','cammello1','cammello2','cammello3','avvoltoio','pavone','asino'],b:{},on:false,
  async carica(){if(this.on||!Au.c)return;this.on=true;for(const n of this.N)try{const r=await fetch('suoni/'+n+'.mp3');if(!r.ok)continue;const a=await r.arrayBuffer();this.b[n]=await new Promise((ok,no)=>{const p=Au.c.decodeAudioData(a,ok,no);if(p&&p.catch)p.catch(no)})}catch(e){}},
@@ -17,8 +17,8 @@ const Campioni={N:['sbuffo1','sbuffo2','basso1','basso2','verso1','verso2','vers
   if(k==='fly'){const r=clamp(Math.pow(3/Math.max(.8,s.w||2),.45),.5,1.7)*j;return s.w<2?this.suona(x('pavone','avvoltoio'),{p,v:.6,r,F:2.6}):this.suona('avvoltoio',{p,v:.85,r:r*.9,F:3})}
   if(k==='alarm')return this.gracchio(p,v*.75,2.45*j,loud?6:3);
   if(id==='ittio'||id==='limno')return this.suona(x('sbuffo1','sbuffo2','basso1'),{p,v:v*.9,r:(id==='ittio'?1.7:1.25)*j/Math.cbrt(K),F:F*.7,d:1.1});
-  // la cresta del Parasaurolofo risuona come un corno: sotto resta il suono grave di sempre
-  if(id==='para'){this.suona('asino',{p,v:v*.5,r:.46*j/Math.cbrt(K),F,lp:1400,t:.15});return false}
+  // la cresta del Parasaurolofo suona come un corno: richiamo lungo e cupo, con il basso sotto
+  if(id==='para'){const r=.6*j/Math.cbrt(K);if(!this.suona(x('cammello1','cammello2'),{p,v:v*1.15,r,F,lp:1300,d:loud?0:3.2}))return false;this.suona(x('basso1','basso2'),{p,v:v*.75,r:r*1.75,F,lp:900,t:.12,d:3.4});return true}
   if(k==='herd')return this.suona(x('cammello1','cammello2','cammello3'),{p,v:v*.9,r:clamp(Math.pow(1.9/Math.max(.4,H),.5),.72,1.6)*j/Math.cbrt(K),F:F*.7});
   return false},
  // raffica di colpetti secchi, per i piu' piccoli

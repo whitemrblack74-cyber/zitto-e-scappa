@@ -1,5 +1,7 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'3.2',d:'2 gennaio 2027',t:'La voce del Parasaurolofo',l:[
+  ['Via l’ultimo suono finto','Il Parasaurolofo ora fa un richiamo lungo e cupo, come un corno: è la sua cresta che risuona.']]},
  {n:'3.1',d:'2 gennaio 2027',t:'Chat sullo schermo',l:[
   ['I messaggi si vedono subito','Quando un amico scrive in chat, il messaggio compare per qualche secondo a sinistra, piccolo, anche mentre giochi. Non lo vuoi? Amici, poi Avvisi.']]},
  {n:'3.0',d:'2 gennaio 2027',t:'Recinti più chiari',l:[
