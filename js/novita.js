@@ -1,5 +1,7 @@
 // Novita' di ogni patch. La prima voce e' quella attuale: esce una volta sola, alla prima apertura.
 const PATCH=[
+ {n:'3.1',d:'2 gennaio 2027',t:'Chat sullo schermo',l:[
+  ['I messaggi si vedono subito','Quando un amico scrive in chat, il messaggio compare per qualche secondo a sinistra, piccolo, anche mentre giochi. Non lo vuoi? Amici, poi Avvisi.']]},
  {n:'3.0',d:'2 gennaio 2027',t:'Recinti più chiari',l:[
   ['Conta la specie','Un esemplare più grosso del normale non chiede più un recinto più grande: il Deinonico sta sempre nel piccolo, l’Albertosauro sempre nel medio.']]},
  {n:'2.9',d:'2 gennaio 2027',t:'Meno notifiche',l:[
