@@ -1,8 +1,8 @@
 // Scritte con il tasto giusto per quello che si sta usando: PlayStation, Xbox, tastiera o telefono.
 Save.tasti=Save.tasti??1;
-const TK={ps:{usa:['□','pq','QUADRATO'],attr:['△','pt','TRIANGOLO'],salta:['✕','px','CROCE'],giu:['○','po','CERCHIO'],cambia:['→','','FRECCIA DESTRA'],corri:['L1','','L1'],fischia:['R3','','R3'],torcia:['↓','','FRECCIA GIÙ'],cesp:['↑','','FRECCIA SU'],mappa:['SELECT','','SELECT']},
- xb:{usa:['X','bx','X'],attr:['Y','by','Y'],salta:['A','ba','A'],giu:['B','bb_','B'],cambia:['→','','FRECCIA DESTRA'],corri:['LB','','LB'],fischia:['R3','','R3'],torcia:['↓','','FRECCIA GIÙ'],cesp:['↑','','FRECCIA SU'],mappa:['SELECT','','SELECT']},
- kb:{usa:['E','','E'],attr:['Q','','Q'],salta:['SPAZIO','','SPAZIO'],giu:['C','','C'],cambia:['R','','R'],corri:['MAIUSC','','MAIUSC'],fischia:['G','','G'],torcia:['L','','L'],cesp:['B','','B'],mappa:['M','','M']},
+const TK={ps:{usa:['□','pq','QUADRATO'],attr:['△','pt','TRIANGOLO'],salta:['✕','px','CROCE'],giu:['○','po','CERCHIO'],cambia:['→','','FRECCIA DESTRA'],corri:['L2','','L2'],ping:['L1','','L1'],fischia:['R3','','R3'],torcia:['↓','','FRECCIA GIÙ'],cesp:['↑','','FRECCIA SU'],mappa:['SELECT','','SELECT']},
+ xb:{usa:['X','bx','X'],attr:['Y','by','Y'],salta:['A','ba','A'],giu:['B','bb_','B'],cambia:['→','','FRECCIA DESTRA'],corri:['LT','','LT'],ping:['LB','','LB'],fischia:['R3','','R3'],torcia:['↓','','FRECCIA GIÙ'],cesp:['↑','','FRECCIA SU'],mappa:['SELECT','','SELECT']},
+ kb:{usa:['E','','E'],attr:['Q','','Q'],salta:['SPAZIO','','SPAZIO'],giu:['C','','C'],cambia:['R','','R'],corri:['MAIUSC','','MAIUSC'],ping:['V','','V'],fischia:['G','','G'],torcia:['L','','L'],cesp:['B','','B'],mappa:['M','','M']},
  tc:{usa:['USA','','Usa'],attr:['','','il tasto dell’attrezzo'],salta:['SALTA','','Salta'],giu:['GIÙ','','Giù']}};
 const padPS=id=>/054c|sony|dualshock|dualsense|playstation|^wireless controller/i.test(id||'');
 const modoT=()=>tch?'tc':GP.on&&GP.att!==false?(GP.ps?'ps':'xb'):'kb',tasto=k=>TK[modoT()][k]||TK.kb[k];
@@ -17,7 +17,7 @@ function tastiL(P){const L=[],st=P.st;if(S.zoom){L.push(['usa','Segnala'],['attr
  if(st==='hide')return[['usa','Esci']];if(st==='drive'||st==='pass')return[['usa','Scendi']];if(!['ok','tum'].includes(st))return L;
  if(S.tir)return[['usa','Tira a raffica!']];
  if(S.night&&!S.park&&S.chased&&S.lampOn)L.push(['torcia','Spegni la torcia: non ti vede']);
- L.push(['attr',attrezzoT(P)],['salta','Salta'],['giu',S.cT?'Alzati':'Accucciati']);if(own().length>1&&!P.cu)L.push(['cambia','Cambia attrezzo']);if(Save.own.cesp&&!P.cu)L.push(['cesp',P.bush?'Togli il cespuglio':'Fai il cespuglio']);if(Net.comp&&!S.park)L.push(['fischia',[...Net.G.values()].some(g=>S.beasts.some(b=>b.st==='chase'&&b.tp===g))?'Fischia: vengono da te!':'Fischia']);if(S.night&&!S.park&&!(S.chased&&S.lampOn))L.push(['torcia',S.lampOn?'Spegni la torcia':'Accendi la torcia']);L.push(['mappa','Mappa']);return L}
+ L.push(['attr',attrezzoT(P)],['salta','Salta'],['giu',S.cT?'Alzati':'Accucciati']);if(own().length>1&&!P.cu)L.push(['cambia','Cambia attrezzo']);if(Save.own.cesp&&!P.cu)L.push(['cesp',P.bush?'Togli il cespuglio':'Fai il cespuglio']);if(Net.comp&&!S.park)L.push(['fischia',[...Net.G.values()].some(g=>S.beasts.some(b=>b.st==='chase'&&b.tp===g))?'Fischia: vengono da te!':'Fischia']);if(S.night&&!S.park&&!(S.chased&&S.lampOn))L.push(['torcia',S.lampOn?'Spegni la torcia':'Accendi la torcia']);L.push(['ping','Segnala dove guardi'],['mappa','Mappa']);return L}
 let tsT=0,tsK='';function tastiUI(dt){tsT-=dt;if(tsT>0)return;tsT=.12;const P=S.me,B=$('tasti'),m=modoT(),c=S.can;document.body.classList.toggle('gp',GP.on&&m!=='kb');
  // sul telefono sono i pulsanti stessi a dire cosa fanno
  if(m==='tc'){const g=P.cu&&Net.G.get(P.cu),t=S.zoom?'Abbassa':g?'Lancia '+g.nm:S.drone.on?'Richiama':P.tool==='sasso'?'Sasso':TOOLS[P.tool];put('bt2',t);put('bu',S.zoom?'Segnala':'Usa');put('bj',P.st==='su'?'Scendi':'Salta');put('bc',S.cT?'Su':'Giù');B.hidden=true;return}
